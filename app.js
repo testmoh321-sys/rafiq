@@ -22,7 +22,7 @@ const T = {
   fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', jumuah:'الجمعة', asr:'العصر', maghrib:'المغرب', isha:'العشاء',
   next:'الصلاة القادمة', at:'الساعة', methodIs:'طريقة الحساب:', prayedQ:'هل صليت {p}؟', yes:'نعم، صليت', notYet:'ليس بعد', dontForget:'لا تنسَ صلاة {p}، الصلاة نور.',
   timeFor:'حان الآن وقت صلاة {p}', reminder:'تذكير', remind2:'لا تنسَ صلاة {p}',
-  qiblaFrom:'اتجاه القبلة {d}° من الشمال', dist:'المسافة إلى الكعبة: {k} كم', aligned:'أنت باتجاه القبلة ✓',
+  qiblaFrom:'اتجاه القبلة {d}° من الشمال', dist:'المسافة إلى الكعبة: {k} كم', aligned:'أنت باتجاه القبلة ✓', calib:'دقة البوصلة ضعيفة: حرّك الجوال على شكل رقم 8 في الهواء عدة مرات، وأبعده عن المعادن وجراب المغناطيس (MagSafe).',
   right:'استدر يمينًا {d}°', left:'استدر يسارًا {d}°', noSensor:'البوصلة غير متاحة هنا. استخدم الدرجة أعلاه مع تطبيق البوصلة في الآيفون.',
   denied:'لم يُسمح بالوصول للبوصلة. فعّلها من إعدادات Safari ثم حاول مجددًا.', compassOn:'البوصلة تعمل',
   cont:'تابع القراءة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
@@ -43,7 +43,7 @@ const T = {
   fajr:'Fajr', sunrise:'Sunrise', dhuhr:'Dhuhr', jumuah:"Jumu'ah", asr:'Asr', maghrib:'Maghrib', isha:'Isha',
   next:'Next prayer', at:'at', methodIs:'Method:', prayedQ:'Did you pray {p}?', yes:'Yes, I prayed', notYet:'Not yet', dontForget:"Don't forget to pray {p}. Prayer is light.",
   timeFor:"It's time for {p}", reminder:'Reminder', remind2:"Don't forget {p}",
-  qiblaFrom:'Qibla is {d}° from north', dist:'Distance to the Kaaba: {k} km', aligned:'You are facing the Qibla ✓',
+  qiblaFrom:'Qibla is {d}° from north', dist:'Distance to the Kaaba: {k} km', aligned:'You are facing the Qibla ✓', calib:'Low compass accuracy: wave the phone in a figure 8 a few times, away from metal and magnetic (MagSafe) cases.',
   right:'Turn right {d}°', left:'Turn left {d}°', noSensor:'Compass not available here. Use the degree above with the iPhone Compass app.',
   denied:'Compass access was denied. Allow Motion & Orientation in Safari settings and try again.', compassOn:'Compass on',
   cont:'Continue reading', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
@@ -211,10 +211,11 @@ function renderDaily(fade) {
   };
   if (fade) { tx.style.opacity = 0; $('#den').style.opacity = 0; setTimeout(draw, 350); } else draw();
 }
-setInterval(() => { if (!dPaused && Date.now() > dHold && !document.hidden && $('#v-home').classList.contains('on')) { di = (di + 1) % C.daily.length; renderDaily(true); } }, 9000);
-let dHold = 0, sx = null, sy = null, swiped = false;
+let dLast = Date.now();
+setInterval(() => { if (!dPaused && Date.now() - dLast >= 5000 && !document.hidden && $('#v-home').classList.contains('on')) { dLast = Date.now(); di = (di + 1) % C.daily.length; renderDaily(true); } }, 250);
+let sx = null, sy = null, swiped = false;
 function stepDaily(dir) {
-  di = (di + dir + C.daily.length) % C.daily.length; dHold = Date.now() + 20000;
+  di = (di + dir + C.daily.length) % C.daily.length; dLast = Date.now();
   const tx = $('#dtx'), en = $('#den'), off = (S.lang === 'ar' ? -1 : 1) * dir * 40;
   [tx, en].forEach(el => { el.style.transition = 'none'; el.style.transform = `translateX(${off}px)`; el.style.opacity = 0; });
   renderDaily(false);
@@ -331,7 +332,7 @@ function checkAlerts() {
 }
 
 /* ---------- qibla ---------- */
-let qBearing = 0, heading = null, compassOn = false;
+let qBearing = 0, heading = null, compassOn = false, roseAngle = null, hAcc = null;
 (() => { let s = ''; for (let i = 0; i < 72; i++) { const a = i * 5 * Math.PI / 180, l = i % 18 === 0 ? 10 : i % 2 === 0 ? 6 : 3;
   s += `<line x1="${100 + 94 * Math.sin(a)}" y1="${100 - 94 * Math.cos(a)}" x2="${100 + (94 - l) * Math.sin(a)}" y2="${100 - (94 - l) * Math.cos(a)}" stroke="var(--mute)" stroke-width="${l > 5 ? 1.6 : .8}"/>`; }
   $('#ticks').innerHTML = s; })();
@@ -342,21 +343,25 @@ function renderQibla() {
   const h = Math.sin(dLa / 2) ** 2 + Math.cos(rad(c.lat)) * Math.cos(rad(MAKKAH.lat)) * Math.sin(dLo / 2) ** 2;
   const km = Math.round(2 * R * Math.asin(Math.sqrt(h)));
   $('#qdeg').textContent = num(Math.round(qBearing)) + '°';
-  $('#qsub').textContent = `${t('qiblaFrom', {d: num(Math.round(qBearing))})} · ${t('dist', {k: num(km)})}`;
+  $('#qsub').textContent = `${placeName()} · ${t('qiblaFrom', {d: num(Math.round(qBearing))})} · ${t('dist', {k: num(km)})}`;
   $('#needle').setAttribute('transform', `rotate(${qBearing} 100 100)`);
   drawCompass();
 }
 function drawCompass() {
   const st = $('#qstate');
   if (heading == null) { $('#rose').style.transform = ''; if (compassOn) st.textContent = ''; return; }
-  $('#rose').style.transform = `rotate(${-heading}deg)`;
+  const target = -heading;
+  if (roseAngle == null) roseAngle = target;
+  else { let d = ((target - roseAngle) % 360 + 540) % 360 - 180; roseAngle += d; }
+  $('#rose').style.transform = `rotate(${roseAngle}deg)`;
   const diff = ((qBearing - heading + 540) % 360) - 180, ad = Math.round(Math.abs(diff));
   st.classList.toggle('ok', ad <= 5);
   st.textContent = ad <= 5 ? t('aligned') : diff > 0 ? t('right', {d: num(ad)}) : t('left', {d: num(ad)});
+  $('#qacc').textContent = (hAcc != null && (hAcc < 0 || hAcc > 20)) ? t('calib') : '';
 }
 function onOrient(e) {
   let hd = null;
-  if (typeof e.webkitCompassHeading === 'number') hd = e.webkitCompassHeading;
+  if (typeof e.webkitCompassHeading === 'number') { hd = e.webkitCompassHeading; hAcc = typeof e.webkitCompassAccuracy === 'number' ? e.webkitCompassAccuracy : null; }
   else if (e.absolute && typeof e.alpha === 'number') hd = 360 - e.alpha;
   if (hd == null) return;
   heading = hd; requestAnimationFrame(drawCompass);
