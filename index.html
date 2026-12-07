@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رفيق</title>
+<meta name="theme-color" content="#0e3b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="رفيق">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/plex-ar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/plex-ar-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/plex-ar-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;font-weight:400;src:url(fonts/plex-la-400.woff2) format('woff2');unicode-range:U+0000-024F}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/plex-la-600.woff2) format('woff2');unicode-range:U+0000-024F}
+@font-face{font-family:Plex;font-weight:700;src:url(fonts/plex-la-700.woff2) format('woff2');unicode-range:U+0000-024F}
+@font-face{font-family:Mushaf;src:url(fonts/amiri-quran.woff2) format('woff2')}
+:root{
+  --teal:#0e3b3a;--teal2:#14514f;--gold:#e2aa3e;--goldink:#8a5d0c;
+  --bg:#f6f4ef;--card:#ffffff;--ink:#14201f;--mute:#5f6b69;--line:#e3e0d8;--soft:#eef3f1;
+  --ok:#1f7a55;--shadow:0 1px 2px rgb(0 0 0/.05),0 6px 20px rgb(14 59 58/.07);
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0a1716;--card:#112321;--ink:#eef3f1;--mute:#9db0ad;--line:#1f3633;--soft:#152b29;--goldink:#e2aa3e;--teal:#0b2a29;--teal2:#123c3a;--shadow:none}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Plex,system-ui,-apple-system,sans-serif;overflow-x:clip}
+body{padding-bottom:calc(76px + var(--sb))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ar{font-family:Mushaf,Plex,serif}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:var(--teal);color:#fff;padding:calc(var(--st) + 10px) 18px 0;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M28 6l6.5 15.5L50 28l-15.5 6.5L28 50l-6.5-15.5L6 28l15.5-6.5z'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E")}
+.bar{display:flex;align-items:center;gap:8px;position:relative;min-height:48px}
+.brand{font-weight:700;font-size:20px;flex:1}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgb(255 255 255/.1);font-weight:700;font-size:14px}
+.ib svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="bar">
+    <div class="brand" data-t="appName">رفيق</div>
+    <button class="ib" id="langBtn" aria-label="Language">EN</button>
+    <button class="ib" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div id="heroWrap"></div>
+</header>
+
+<style>
+.hero{position:relative;padding:6px 0 22px}
+.hero .loc{font-size:14px;opacity:.85;display:flex;gap:6px;align-items:center}
+.hero .loc svg{width:15px;height:15px;flex:none}
+.hero .dates{font-size:14px;opacity:.8}
+.hero .nxt{margin-top:14px;font-size:15px;opacity:.9}
+.hero .nm{font-size:34px;font-weight:700;line-height:1.1}
+.hero .cd{font-size:44px;font-weight:700;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:var(--gold);line-height:1.15;direction:ltr;text-align:start}
+[dir=rtl] .hero .cd{text-align:end}
+.hero .at{font-size:14px;opacity:.8}
+main{max-width:640px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);padding:16px;margin-bottom:14px}
+.h2{font-size:17px;font-weight:700;margin:0 0 10px}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;background:var(--teal2);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.gh{background:var(--soft);color:var(--ink)}
+.btn.gold{background:var(--gold);color:#1d1503}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.notice{background:#fff6e2;color:#5b3d05;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media (prefers-color-scheme:dark){.notice{background:#2a2210;color:#f3d79c}}
+</style>
+
+<main>
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div id="locNotice" class="notice hide"><span data-t="fallbackMsg"></span><button class="btn gold" id="retryLoc" data-t="useMyLoc"></button></div>
+  <div id="askPrayed"></div>
+  <style>
+  .pl{list-style:none;margin:0;padding:0}
+  .pl li{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);border-radius:10px}
+  .pl li:last-child{border-bottom:0}
+  .pl li.now{background:var(--soft)}
+  .pl .n{flex:1;font-weight:600}
+  .pl .t{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  .pl li.sun .n,.pl li.sun .t{color:var(--mute);font-weight:400}
+  .chk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .chk span{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+  .chk.on span{background:var(--ok);border-color:var(--ok);color:#fff}
+  .chk svg{width:14px;height:14px}
+  .pl li.sun .chk{visibility:hidden}
+  </style>
+  <div class="card">
+    <div class="h2" data-t="todayTimes"></div>
+    <ul class="pl" id="plist"></ul>
+    <div class="small mute" id="methodLine" style="margin-top:8px"></div>
+  </div>
+
+  <style>
+  .daily{background:var(--teal);color:#fff;border:0;position:relative;overflow:hidden;min-height:210px;display:flex;flex-direction:column}
+  .daily .k{font-size:13px;color:var(--gold);font-weight:600;display:flex;justify-content:space-between}
+  .daily .tx{font-size:21px;line-height:1.9;margin:8px 0;flex:1;transition:opacity .35s}
+  .daily .tx.en{font-family:Plex,sans-serif;font-size:15px;line-height:1.6;opacity:.85;flex:none;margin-top:0}
+  .daily .src{font-size:13px;opacity:.75}
+  .dots{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+  .dots i{width:6px;height:6px;border-radius:3px;background:rgb(255 255 255/.3);transition:width .3s}
+  .dots i.on{width:18px;background:var(--gold)}
+  </style>
+  <div class="card daily" id="daily" role="button" tabindex="0">
+    <div class="k"><span id="dk"></span><span id="dpause" class="small" style="opacity:.7"></span></div>
+    <div class="tx ar" id="dtx"></div>
+    <div class="tx en" id="den"></div>
+    <div class="src" id="dsrc"></div>
+    <div class="dots" id="ddots"></div>
+  </div>
+
+  <div class="card">
+    <div class="h2" data-t="calTitle"></div>
+    <p class="small mute" style="margin:0 0 10px" data-t="calDesc"></p>
+    <button class="btn" id="calBtn" data-t="calBtn"></button>
+    <p class="small mute hide" id="calHelp" style="margin:10px 0 0" data-t="calHelp"></p>
+  </div>
+</section>
+
+<!-- QIBLA -->
+<style>
+.qwrap{display:grid;place-items:center;padding:8px 0}
+.dial{width:min(78vw,320px);aspect-ratio:1;position:relative}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+#rose{transition:transform .15s linear}
+.qinfo{text-align:center;margin-top:10px}
+.qdeg{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums}
+.qstate{font-weight:600;min-height:26px}
+.qstate.ok{color:var(--ok)}
+</style>
+<section class="view" id="v-qibla">
+  <div class="card">
+    <div class="qwrap">
+      <div class="dial">
+        <svg viewBox="0 0 200 200" id="rose" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>
+          <g id="ticks"></g>
+          <text x="100" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#c0392b">N</text>
+          <text x="180" y="105" text-anchor="middle" font-size="11" fill="var(--mute)">E</text>
+          <text x="100" y="186" text-anchor="middle" font-size="11" fill="var(--mute)">S</text>
+          <text x="20" y="105" text-anchor="middle" font-size="11" fill="var(--mute)">W</text>
+          <g id="needle">
+            <line x1="100" y1="100" x2="100" y2="34" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+            <g transform="translate(88 14)"><rect width="24" height="24" rx="3" fill="#1b1b1b"/><rect y="6" width="24" height="3" fill="var(--gold)"/></g>
+          </g>
+          <circle cx="100" cy="100" r="7" fill="var(--teal2)"/>
+        </svg>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 2 l7 12 h-14z" fill="var(--ink)"/></svg>
+      </div>
+    </div>
+    <div class="qinfo">
+      <div class="qdeg" id="qdeg"></div>
+      <div class="mute small" id="qsub"></div>
+      <div class="qstate" id="qstate"></div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn gold" id="compassBtn" data-t="startCompass"></button></div>
+      <p class="small mute" style="margin:10px 0 0" data-t="compassTip"></p>
+    </div>
+  </div>
+</section>
+
+<!-- QURAN -->
+<style>
+.search{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:16px Plex,sans-serif}
+.slist{list-style:none;margin:0;padding:0}
+.slist button{display:flex;width:100%;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:start;min-height:56px}
+.snum{width:38px;height:38px;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700;color:var(--goldink);background:var(--soft);border-radius:10px;transform:rotate(45deg)}
+.snum b{transform:rotate(-45deg)}
+.sinfo{flex:1}
+.sinfo .en{font-size:13px;color:var(--mute)}
+.sar{font-family:Mushaf,serif;font-size:22px}
+.rhead{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.rhead .t{flex:1;text-align:center;font-weight:700}
+.bsm{text-align:center;font-family:Mushaf,serif;font-size:26px;margin:6px 0 14px}
+.ayah{padding:12px 2px;border-bottom:1px solid var(--line)}
+.ayah .a{font-family:Mushaf,serif;font-size:var(--qfs,26px);line-height:2.15;direction:rtl;text-align:right}
+.ayah .e{font-size:15px;color:var(--mute);margin-top:4px;direction:ltr;text-align:left}
+.am{color:var(--goldink);font-size:.8em;white-space:nowrap}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:10px}
+</style>
+<section class="view" id="v-quran">
+  <div id="qList">
+    <div id="contRead"></div>
+    <input class="search" id="qsearch" type="search" autocomplete="off" data-tp="searchSurah">
+    <div class="card" style="margin-top:12px;padding:4px 14px"><ul class="slist" id="slist"></ul></div>
+  </div>
+  <div id="qRead" class="hide">
+    <div class="rhead">
+      <button class="ib" style="background:var(--soft)" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="t" id="rtitle"></div>
+      <button class="ib" style="background:var(--soft)" id="fsMinus" aria-label="Smaller">A−</button>
+      <button class="ib" style="background:var(--soft)" id="fsPlus" aria-label="Larger">A+</button>
+    </div>
+    <div class="card" id="rbody"></div>
+    <div class="row" style="justify-content:space-between"><button class="btn gh" id="prevS"></button><button class="btn gh" id="nextS"></button></div>
+  </div>
+</section>
+
+<!-- ADHKAR -->
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:12px}
+.seg button{min-height:44px;border-radius:10px;font-weight:600}
+.seg button.on{background:var(--card);box-shadow:var(--shadow)}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.dk{transition:opacity .3s}
+.dk.done{opacity:.55}
+.dk .tx{font-family:Mushaf,serif;font-size:21px;line-height:2;white-space:pre-line;direction:rtl;text-align:right}
+.dk .fd{font-size:14px;background:var(--soft);border-radius:12px;padding:8px 12px;margin-top:10px}
+.dk .ft{display:flex;align-items:center;gap:12px;margin-top:12px}
+.dk .src{flex:1;font-size:13px;color:var(--mute)}
+.cnt{min-width:96px;min-height:52px;border-radius:26px;background:var(--teal2);color:#fff;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;padding:0 16px}
+.dk.done .cnt{background:var(--ok)}
+.cnt:active{transform:scale(.96)}
+</style>
+<section class="view" id="v-adhkar">
+  <div class="seg"><button id="segM" data-t="morning"></button><button id="segE" data-t="evening"></button></div>
+  <div class="row" style="justify-content:space-between;align-items:center"><span class="small mute" id="dprog"></span><button class="btn gh" id="resetDk" data-t="reset" style="min-height:36px"></button></div>
+  <div class="prog"><i id="dbar"></i></div>
+  <div id="dklist"></div>
+</section>
+</main>
+
+<!-- tab bar -->
+<style>
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 6px calc(4px + var(--sb))}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;font-size:12px;color:var(--mute);font-weight:600}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{color:var(--teal2)}
+@media (prefers-color-scheme:dark){.tabs button.on{color:var(--gold)}}
+</style>
+<nav class="tabs" id="tabs">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V11l8-7 8 7v10h-5v-6H9v6z"/><path d="M12 2v2"/></svg><span data-t="tabHome"></span></button>
+  <button data-v="qibla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z" stroke-linejoin="round"/></svg><span data-t="tabQibla"></span></button>
+  <button data-v="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5z"/><path d="M12 6v14.5"/></svg><span data-t="tabQuran"></span></button>
+  <button data-v="adhkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="17.5" cy="9" r="2"/><circle cx="17.5" cy="15.5" r="2"/><circle cx="12" cy="19.5" r="2"/><circle cx="6.5" cy="15.5" r="2"/><circle cx="6.5" cy="9" r="2"/></svg><span data-t="tabAdhkar"></span></button>
+</nav>
+
+<!-- sheets -->
+<style>
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgb(0 0 0/.45)}
+.sheet .box{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + var(--sb));max-height:88vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:14px}
+select{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:16px Plex,sans-serif}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-bottom:8px}
+.sw{width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.sw.on{background:var(--ok)}.sw.on::after{inset-inline-start:23px}
+.alertbox{text-align:center}
+.alertbox .big{font-size:28px;font-weight:700;margin:6px 0}
+</style>
+<div class="sheet hide" id="setSheet">
+  <div class="box">
+    <div class="h2" data-t="settings"></div>
+    <div class="field"><label data-t="location"></label><div class="small mute" id="setLoc"></div><button class="btn gh" id="setLocBtn" data-t="updateLoc" style="margin-top:6px"></button></div>
+    <div class="field"><label for="selMethod" data-t="method"></label><select id="selMethod"></select></div>
+    <div class="field"><label for="selMadhab" data-t="asrCalc"></label><select id="selMadhab"></select></div>
+    <div class="tog"><span data-t="inAppAlerts"></span><button class="sw" id="swAlerts" role="switch" aria-label="alerts"></button></div>
+    <div class="tog"><span data-t="sound"></span><button class="sw" id="swSound" role="switch" aria-label="sound"></button></div>
+    <p class="small mute" data-t="notifNote"></p>
+    <button class="btn" id="closeSet" data-t="done" style="width:100%"></button>
+    <p class="small mute" style="margin-top:14px" data-t="credits"></p>
+  </div>
+</div>
+<div class="sheet hide" id="alertSheet">
+  <div class="box alertbox">
+    <div class="mute" id="alSub"></div>
+    <div class="big" id="alTitle"></div>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn gold" id="alSnooze" data-t="snooze"></button>
+      <button class="btn gh" id="alClose" data-t="close"></button>
+    </div>
+  </div>
+</div>
+
+<script src="adhan.umd.min.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
