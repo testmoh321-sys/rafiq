@@ -14,7 +14,7 @@ const T = {
   startCompass:'تشغيل البوصلة', compassTip:'أمسك الجوال بشكل مسطّح وبعيدًا عن المعادن والمغناطيس.',
   searchSurah:'ابحث عن سورة بالاسم أو الرقم…', morning:'أذكار الصباح', evening:'أذكار المساء', reset:'إعادة',
   tabHome:'الرئيسية', tabQibla:'القبلة', tabQuran:'القرآن', tabAdhkar:'الأذكار',
-  settings:'الإعدادات', location:'الموقع', updateLoc:'تحديث موقعي', method:'طريقة الحساب', asrCalc:'حساب العصر',
+  settings:'الإعدادات', location:'الموقع', updateLoc:'تغيير المدينة', method:'طريقة الحساب', asrCalc:'حساب العصر',
   inAppAlerts:'تنبيه داخل التطبيق عند الأذان', sound:'صوت التنبيه',
   notifNote:'الآيفون لا يسمح لتطبيقات الويب بإطلاق إشعار والتطبيق مغلق، لذلك استخدم زر «أضف المواقيت إلى التقويم» في الرئيسية للتنبيه والجوال مقفل.',
   done:'تم', credits:'نص القرآن: الرسم العثماني من موسوعة القرآن الكريم (quranenc.com). الترجمة الإنجليزية: محمد مارمادوك بكثال. حساب المواقيت: مكتبة Adhan.',
@@ -27,7 +27,7 @@ const T = {
   denied:'لم يُسمح بالوصول للبوصلة. فعّلها من إعدادات Safari ثم حاول مجددًا.', compassOn:'البوصلة تعمل',
   cont:'تابع القراءة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
   progress:'{d} من {t}', dua:'دعاء', hadith:'حديث شريف', wisdom:'حكمة', paused:'متوقف', loadErr:'تعذّر التحميل، تأكد من الاتصال وحاول مجددًا.',
-  myLoc:'موقعي الحالي', makkah:'مكة المكرمة', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
+  myLoc:'موقعي الحالي', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'إدخال الإحداثيات يدويًا', lat:'خط العرض', lng:'خط الطول', saveCoords:'حفظ الإحداثيات', badCoords:'أدخل أرقامًا صحيحة', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
  en: {appName:'Rafiq', fallbackMsg:"Couldn't get your location, so times are for Makkah for now.", useMyLoc:'Use my location',
   todayTimes:"Today's prayer times", calTitle:'Adhan alerts on a locked phone',
   calDesc:'Add 30 days of prayer times to your iPhone Calendar, with an alert at each prayer that reaches you even when the phone is locked. Repeat every month.',
@@ -35,7 +35,7 @@ const T = {
   startCompass:'Start compass', compassTip:'Hold the phone flat, away from metal and magnets.',
   searchSurah:'Search surah by name or number…', morning:'Morning', evening:'Evening', reset:'Reset',
   tabHome:'Home', tabQibla:'Qibla', tabQuran:'Quran', tabAdhkar:'Adhkar',
-  settings:'Settings', location:'Location', updateLoc:'Update my location', method:'Calculation method', asrCalc:'Asr calculation',
+  settings:'Settings', location:'Location', updateLoc:'Change city', method:'Calculation method', asrCalc:'Asr calculation',
   inAppAlerts:'In-app alert at adhan time', sound:'Alert sound',
   notifNote:"iPhone doesn't let web apps send notifications while closed, so use “Add prayer times to Calendar” on the home screen for alerts on a locked phone.",
   done:'Done', credits:"Qur'an text: Uthmani script from The Noble Qur'an Encyclopedia (quranenc.com). English translation: Marmaduke Pickthall. Prayer times: Adhan library.",
@@ -48,7 +48,7 @@ const T = {
   denied:'Compass access was denied. Allow Motion & Orientation in Safari settings and try again.', compassOn:'Compass on',
   cont:'Continue reading', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
   progress:'{d} of {t}', dua:'Supplication', hadith:'Hadith', wisdom:'Wisdom', paused:'Paused', loadErr:"Couldn't load. Check your connection and try again.",
-  myLoc:'My location', makkah:'Makkah', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
+  myLoc:'My location', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'Enter coordinates manually', lat:'Latitude', lng:'Longitude', saveCoords:'Save coordinates', badCoords:'Enter valid numbers', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
 };
 const METHODS = [
  ['MuslimWorldLeague','رابطة العالم الإسلامي','Muslim World League'],
@@ -70,13 +70,23 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const t = (k, v = {}) => (T[S.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
 const loc = () => S.lang === 'ar' ? 'ar-u-nu-arab' : 'en-US';
 const num = n => Number(n).toLocaleString(loc());
-const dkey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-const fmtTime = d => new Intl.DateTimeFormat(loc(), {hour:'numeric', minute:'2-digit'}).format(d);
+const dkeyCivil = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const dkey = (inst = new Date()) => dkeyCivil(cityDay(inst));
+let DEVTZ = 'UTC'; try { DEVTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+const TZ = () => (S.coords && S.coords.tz) || DEVTZ;
+function cityDay(inst = new Date()) {
+  let y, m, d;
+  try { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: TZ(), year:'numeric', month:'numeric', day:'numeric'}).formatToParts(inst).map(x => [x.type, x.value])); y = +p.year; m = +p.month; d = +p.day; }
+  catch (e) { y = inst.getFullYear(); m = inst.getMonth() + 1; d = inst.getDate(); }
+  return new Date(y, m - 1, d, 12);
+}
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
+const fmtTime = d => { try { return new Intl.DateTimeFormat(loc(), {hour:'numeric', minute:'2-digit', timeZone: TZ()}).format(d); } catch (e) { return new Intl.DateTimeFormat(loc(), {hour:'numeric', minute:'2-digit'}).format(d); } };
 const pad = n => String(n).padStart(2, '0');
 
 /* ---------- prayer calc ---------- */
 function autoMethod() {
-  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const tz = TZ();
   const m = {'Asia/Riyadh':'UmmAlQura','Asia/Aden':'UmmAlQura','Asia/Dubai':'Dubai','Asia/Muscat':'Dubai','Asia/Qatar':'Qatar','Asia/Bahrain':'Qatar',
     'Asia/Kuwait':'Kuwait','Africa/Cairo':'Egyptian','Asia/Karachi':'Karachi','Europe/Istanbul':'Turkey','Asia/Tehran':'Tehran',
     'Asia/Singapore':'Singapore','Asia/Kuala_Lumpur':'Singapore','Asia/Jakarta':'Singapore'};
@@ -96,13 +106,13 @@ function times(date) {
 const PR = ['fajr','dhuhr','asr','maghrib','isha'];
 const pname = (p, d = new Date()) => p === 'dhuhr' && d.getDay() === 5 ? t('jumuah') : t(p);
 function nextPrayer(now) {
-  const pt = times(now);
-  for (const p of PR) if (pt[p] > now) return {p, at: pt[p]};
-  const tm = new Date(now); tm.setDate(tm.getDate() + 1);
-  return {p: 'fajr', at: times(tm).fajr};
+  const day = cityDay(now), pt = times(day);
+  for (const p of PR) if (pt[p] > now) return {p, at: pt[p], day};
+  const tm = addDays(day, 1);
+  return {p: 'fajr', at: times(tm).fajr, day: tm};
 }
 function currentPrayer(now) {
-  const pt = times(now); let cur = null;
+  const pt = times(cityDay(now)); let cur = null;
   for (const p of PR) if (pt[p] <= now) cur = {p, at: pt[p]};
   return cur;
 }
@@ -123,38 +133,39 @@ const pinSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const chkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function renderHero() {
   const now = new Date(), c = coords();
-  const place = c.fallback ? t('makkah') : (c.name || t('myLoc'));
+  const place = placeName();
   let hij = '';
-  try { hij = new Intl.DateTimeFormat(S.lang === 'ar' ? 'ar-SA-u-ca-islamic-umalqura-nu-arab' : 'en-u-ca-islamic-umalqura', {day:'numeric', month:'long', year:'numeric'}).format(now); } catch (e) {}
-  const greg = new Intl.DateTimeFormat(loc(), {weekday:'long', day:'numeric', month:'long'}).format(now);
+  try { hij = new Intl.DateTimeFormat(S.lang === 'ar' ? 'ar-SA-u-ca-islamic-umalqura-nu-arab' : 'en-u-ca-islamic-umalqura', {day:'numeric', month:'long', year:'numeric', timeZone: TZ()}).format(now); } catch (e) {}
+  let greg = ''; try { greg = new Intl.DateTimeFormat(loc(), {weekday:'long', day:'numeric', month:'long', timeZone: TZ()}).format(now); } catch (e) {}
   $('#heroWrap').innerHTML = `<div class="hero">
-    <div class="loc">${pinSvg}<span>${esc(place)}</span></div>
+    <button class="loc" id="heroLoc">${pinSvg}<span>${esc(place)}</span><span style="opacity:.7">▾</span></button>
     <div class="dates">${esc(greg)}${hij ? ' · ' + esc(hij) : ''}</div>
     <div class="nxt">${esc(t('next'))}</div>
     <div class="nm" id="hNm"></div>
     <div class="cd" id="hCd"></div>
     <div class="at" id="hAt"></div></div>`;
+  $('#heroLoc').onclick = openPicker;
   tickHero();
 }
 function tickHero() {
   const now = new Date(), n = nextPrayer(now);
   const s = Math.max(0, Math.floor((n.at - now) / 1000));
   const nm = $('#hNm'); if (!nm) return;
-  nm.textContent = pname(n.p, n.at);
+  nm.textContent = pname(n.p, n.day);
   const cd = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
   $('#hCd').textContent = S.lang === 'ar' ? cd.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : cd;
   $('#hAt').textContent = `${t('at')} ${fmtTime(n.at)}`;
 }
 function renderTimes() {
-  const now = new Date(), pt = times(now), dk = dkey(now), cur = currentPrayer(now);
+  const now = new Date(), day = cityDay(now), pt = times(day), dk = dkey(now), cur = currentPrayer(now);
   const pr = S.prayed[dk] || {};
   $('#plist').innerHTML = ['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(p => `
     <li class="${p === 'sunrise' ? 'sun' : ''} ${cur && cur.p === p ? 'now' : ''}">
       <button class="chk ${pr[p] ? 'on' : ''}" data-p="${p}" aria-label="${esc(pname(p))}" aria-pressed="${!!pr[p]}"><span>${pr[p] ? chkSvg : ''}</span></button>
-      <span class="n">${esc(pname(p, now))}</span><span class="t">${esc(fmtTime(pt[p]))}</span></li>`).join('');
+      <span class="n">${esc(pname(p, day))}</span><span class="t">${esc(fmtTime(pt[p]))}</span></li>`).join('');
   const mm = METHODS.find(m => m[0] === methodName());
   $('#methodLine').textContent = `${t('methodIs')} ${mm ? mm[S.lang === 'ar' ? 1 : 2] : ''} · ${t(S.madhab)}`;
-  $('#locNotice').classList.toggle('hide', !(S.coords && S.coords.fallback));
+  $('#locNotice').classList.toggle('hide', !!(S.coords && !S.coords.fallback));
   renderAsk();
 }
 $('#plist').addEventListener('click', e => {
@@ -167,13 +178,13 @@ function renderAsk() {
   const now = new Date(), cur = currentPrayer(now), dk = dkey(now), box = $('#askPrayed');
   const a = S.asked[dk] || {};
   if (!cur || (S.prayed[dk] || {})[cur.p] || now - cur.at < 15 * 60e3 || (a[cur.p] && now < a[cur.p])) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="card" style="border-color:var(--gold)"><div class="h2">${esc(t('prayedQ', {p: pname(cur.p)}))}</div>
+  box.innerHTML = `<div class="card" style="border-color:var(--gold)"><div class="h2">${esc(t('prayedQ', {p: pname(cur.p, cityDay(now))}))}</div>
     <div class="row"><button class="btn" id="askYes">${esc(t('yes'))}</button><button class="btn gh" id="askNo">${esc(t('notYet'))}</button></div></div>`;
   $('#askYes').onclick = () => { (S.prayed[dk] = S.prayed[dk] || {})[cur.p] = true; save(); renderTimes(); };
   $('#askNo').onclick = () => { (S.asked[dk] = S.asked[dk] || {})[cur.p] = Date.now() + 20 * 60e3; save(); renderAsk(); };
 }
 function pruneDays() {
-  const keep = new Set([0, 1, 2].map(i => { const d = new Date(); d.setDate(d.getDate() - i); return dkey(d); }));
+  const keep = new Set([0, 1, 2].map(i => dkeyCivil(addDays(cityDay(), -i))));
   for (const k of ['prayed','alerted','asked','dk']) for (const d of Object.keys(S[k])) if (!keep.has(d)) delete S[k][d];
 }
 
@@ -202,12 +213,12 @@ $('#calBtn').addEventListener('click', () => {
   const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rafiq//Prayer Times//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:' + (S.lang === 'ar' ? 'مواقيت الصلاة - رفيق' : 'Prayer times - Rafiq')];
   const stamp = icsDate(new Date());
   for (let i = 0; i < 30; i++) {
-    const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i);
+    const d = addDays(cityDay(), i);
     const pt = times(d);
     for (const p of PR) {
       const st = pt[p], en = new Date(st.getTime() + 15 * 60e3);
       const title = S.lang === 'ar' ? `صلاة ${pname(p, d)}` : `${pname(p, d)} prayer`;
-      L.push('BEGIN:VEVENT', `UID:rafiq-${dkey(d)}-${p}@rafiq`, 'DTSTAMP:' + stamp, 'DTSTART:' + icsDate(st), 'DTEND:' + icsDate(en),
+      L.push('BEGIN:VEVENT', `UID:rafiq-${dkeyCivil(d)}-${p}@rafiq`, 'DTSTAMP:' + stamp, 'DTSTART:' + icsDate(st), 'DTEND:' + icsDate(en),
         'SUMMARY:' + title, 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
     }
   }
@@ -221,24 +232,59 @@ $('#calBtn').addEventListener('click', () => {
 });
 
 /* ---------- location ---------- */
-function locate() {
-  if (!navigator.geolocation) { if (!S.coords) fallback(); return; }
-  $('#setLoc').textContent = t('locating');
-  navigator.geolocation.getCurrentPosition(pos => {
-    S.coords = {lat: pos.coords.latitude, lng: pos.coords.longitude, name: ''};
-    save(); refreshAll(); renderQibla(); reverseName();
-  }, () => { if (!S.coords || S.coords.fallback) fallback(); else renderSettings(); }, {enableHighAccuracy: false, timeout: 15000, maximumAge: 3 * 3600e3});
+const CITIES = window.RAFIQ_CITIES || [];
+function placeName() {
+  const c = S.coords;
+  if (!c || c.fallback) return t('makkah');
+  if (c.city) return S.lang === 'ar' ? `${c.city[0]}، ${c.city[2]}` : `${c.city[1]}, ${c.city[3]}`;
+  return c.name || (c.gps ? t('myLoc') : t('customLoc'));
 }
-function fallback() { S.coords = {...MAKKAH, fallback: true}; save(); refreshAll(); renderQibla(); }
+function setCoords(c) { S.coords = c; dset = null; save(); refreshAll(); renderQibla(); renderSettings(); if ($('#v-adhkar').classList.contains('on')) renderAdhkar(); }
+function locate() {
+  const msg = $('#pickMsg');
+  if (!navigator.geolocation) { msg.textContent = t('gpsFail'); return; }
+  msg.textContent = t('locating');
+  navigator.geolocation.getCurrentPosition(pos => {
+    msg.textContent = '';
+    setCoords({lat: pos.coords.latitude, lng: pos.coords.longitude, tz: DEVTZ, gps: true, name: ''});
+    closePicker(); reverseName();
+  }, () => { msg.textContent = t('gpsFail'); }, {enableHighAccuracy: false, timeout: 15000, maximumAge: 3 * 3600e3});
+}
 function reverseName() {
-  const c = S.coords; if (!c || c.fallback) return;
+  const c = S.coords; if (!c || !c.gps) return;
   fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${c.lat}&longitude=${c.lng}&localityLanguage=${S.lang}`)
     .then(r => r.json()).then(j => {
-      const n = [j.city || j.locality, j.countryName].filter(Boolean).join('، ');
+      const n = [j.city || j.locality, j.countryName].filter(Boolean).join(S.lang === 'ar' ? '، ' : ', ');
       if (n && S.coords === c) { c.name = n; c.nameLang = S.lang; save(); renderHero(); renderSettings(); }
     }).catch(() => {});
 }
-$('#retryLoc').addEventListener('click', locate);
+function renderCities() {
+  const q = $('#citySearch').value.trim(), qa = normAr(q), qe = normEn(q);
+  const list = CITIES.map((c, i) => [c, i]).filter(([c]) => !q || (qa && (normAr(c[0]).includes(qa) || normAr(c[2]).includes(qa))) || (qe && (normEn(c[1]).includes(qe) || normEn(c[3]).includes(qe))));
+  const cur = S.coords && S.coords.city;
+  $('#cityList').innerHTML = list.length ? list.map(([c, i]) => `<li><button data-c="${i}" class="${cur && cur[1] === c[1] && cur[3] === c[3] ? 'on' : ''}"><span class="cn">${esc(S.lang === 'ar' ? c[0] : c[1])}</span><span class="cc">${esc(S.lang === 'ar' ? c[2] : c[3])}</span></button></li>`).join('')
+    : `<li class="mute" style="padding:14px">${esc(t('noResults'))}</li>`;
+}
+function openPicker() {
+  $('#pickSheet').classList.remove('hide'); $('#setSheet').classList.add('hide');
+  $('#citySearch').value = ''; $('#pickMsg').textContent = ''; renderCities();
+}
+function closePicker() { $('#pickSheet').classList.add('hide'); }
+$('#citySearch').addEventListener('input', renderCities);
+$('#cityList').addEventListener('click', e => {
+  const b = e.target.closest('[data-c]'); if (!b) return;
+  const c = CITIES[+b.dataset.c];
+  setCoords({lat: c[4], lng: c[5], tz: c[6], city: [c[0], c[1], c[2], c[3]]}); closePicker();
+});
+$('#gpsBtn').addEventListener('click', locate);
+$('#pickClose').addEventListener('click', closePicker);
+$('#pickSheet').addEventListener('click', e => { if (e.target.id === 'pickSheet') closePicker(); });
+$('#saveCoords').addEventListener('click', () => {
+  const la = parseFloat($('#inLat').value.replace(',', '.')), lo = parseFloat($('#inLng').value.replace(',', '.'));
+  if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) { $('#pickMsg').textContent = t('badCoords'); return; }
+  setCoords({lat: la, lng: lo, tz: DEVTZ}); closePicker();
+});
+$('#retryLoc').addEventListener('click', openPicker);
 
 /* ---------- alerts ---------- */
 let actx = null;
@@ -269,7 +315,7 @@ function checkAlerts() {
   const now = new Date(), dk = dkey(now);
   if (S.snooze && Date.now() >= S.snooze.at) { const p = S.snooze.p; S.snooze = null; save(); showAlert(p, true); return; }
   if (!S.alerts) return;
-  const pt = times(now); S.alerted[dk] = S.alerted[dk] || {};
+  const pt = times(cityDay(now)); S.alerted[dk] = S.alerted[dk] || {};
   for (const p of PR) {
     const dt = now - pt[p];
     if (dt >= 0 && dt < 10 * 60e3 && !S.alerted[dk][p]) { S.alerted[dk][p] = true; save(); showAlert(p, false); renderTimes(); break; }
@@ -373,7 +419,7 @@ $('#nextS').onclick = () => curS < 114 && openSurah(curS + 1);
 
 /* ---------- adhkar ---------- */
 let dset = null;
-function defaultSet() { const now = new Date(), pt = times(now); return (now >= pt.asr || now < pt.fajr) ? 'e' : 'm'; }
+function defaultSet() { const now = new Date(), pt = times(cityDay(now)); return (now >= pt.asr || now < pt.fajr) ? 'e' : 'm'; }
 function renderAdhkar(scrollNext) {
   dset = dset || defaultSet();
   $('#segM').classList.toggle('on', dset === 'm'); $('#segE').classList.toggle('on', dset === 'e');
@@ -408,7 +454,7 @@ $('#resetDk').onclick = () => { const dk = dkey(); if (S.dk[dk]) S.dk[dk][dset] 
 /* ---------- settings ---------- */
 function renderSettings() {
   const c = coords();
-  $('#setLoc').textContent = c.fallback ? t('makkah') : `${c.name ? c.name + ' · ' : ''}${c.lat.toFixed(3)}, ${c.lng.toFixed(3)}`;
+  $('#setLoc').textContent = c.fallback ? t('makkah') : `${placeName()} · ${c.lat.toFixed(3)}, ${c.lng.toFixed(3)}`;
   const am = METHODS.find(m => m[0] === autoMethod());
   $('#selMethod').innerHTML = `<option value="auto">${esc(t('auto'))} (${esc(am[S.lang === 'ar' ? 1 : 2])})</option>` + METHODS.map(m => `<option value="${m[0]}">${esc(m[S.lang === 'ar' ? 1 : 2])}</option>`).join('');
   $('#selMethod').value = S.method;
@@ -420,7 +466,7 @@ function renderSettings() {
 $('#setBtn').onclick = () => { renderSettings(); $('#setSheet').classList.remove('hide'); };
 $('#closeSet').onclick = () => $('#setSheet').classList.add('hide');
 $('#setSheet').addEventListener('click', e => { if (e.target.id === 'setSheet') $('#setSheet').classList.add('hide'); });
-$('#setLocBtn').onclick = locate;
+$('#setLocBtn').onclick = openPicker;
 $('#selMethod').onchange = e => { S.method = e.target.value; save(); refreshAll(); };
 $('#selMadhab').onchange = e => { S.madhab = e.target.value; save(); refreshAll(); };
 $('#swAlerts').onclick = () => {
@@ -442,16 +488,18 @@ function show(v) {
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v); });
 $('#langBtn').onclick = () => {
   S.lang = S.lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); refreshAll();
-  if (S.coords && !S.coords.fallback && S.coords.nameLang !== S.lang) reverseName();
+  if (S.coords && S.coords.gps && S.coords.nameLang !== S.lang) reverseName();
   if (curS) openSurah(curS); else if ($('#v-quran').classList.contains('on')) renderSurahList();
   if ($('#v-adhkar').classList.contains('on')) renderAdhkar();
   renderQibla(); renderSettings();
+  if (!$('#pickSheet').classList.contains('hide')) renderCities();
 };
 function refreshAll() { renderHero(); renderTimes(); renderDaily(false); }
 
 /* ---------- start ---------- */
 applyLang(); setQfs(); pruneDays();
-if (!S.coords) { S.coords = null; refreshAll(); renderQibla(); locate(); } else { refreshAll(); renderQibla(); }
+refreshAll(); renderQibla();
+if (!S.coords || S.coords.fallback) openPicker();
 let lastDay = dkey();
 setInterval(() => {
   if (document.hidden) return;

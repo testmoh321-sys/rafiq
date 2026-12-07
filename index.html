@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 <style>
 .hero{position:relative;padding:6px 0 22px}
-.hero .loc{font-size:14px;opacity:.85;display:flex;gap:6px;align-items:center}
+.hero .loc{font-size:14px;display:inline-flex;gap:6px;align-items:center;color:#fff;background:rgb(255 255 255/.1);border-radius:20px;padding:6px 12px;min-height:36px;margin-bottom:4px}
 .hero .loc svg{width:15px;height:15px;flex:none}
 .hero .dates{font-size:14px;opacity:.8}
 .hero .nxt{margin-top:14px;font-size:15px;opacity:.9}
@@ -84,7 +84,7 @@ main{max-width:640px;margin:0 auto;padding:16px}
 <main>
 <!-- HOME -->
 <section class="view on" id="v-home">
-  <div id="locNotice" class="notice hide"><span data-t="fallbackMsg"></span><button class="btn gold" id="retryLoc" data-t="useMyLoc"></button></div>
+  <div id="locNotice" class="notice hide"><span data-t="pickMsg"></span><button class="btn gold" id="retryLoc" data-t="pickCity"></button></div>
   <div id="askPrayed"></div>
   <style>
   .pl{list-style:none;margin:0;padding:0}
@@ -278,6 +278,31 @@ select{min-height:48px;border-radius:12px;border:1px solid var(--line);backgroun
     <p class="small mute" style="margin-top:14px" data-t="credits"></p>
   </div>
 </div>
+<style>
+.clist{list-style:none;margin:8px 0 0;padding:0}
+.clist button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+.clist button.on{background:var(--soft);border-radius:10px}
+.clist .cn{font-weight:600}.clist .cc{color:var(--mute);font-size:14px}
+.pickhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.coords{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.coords input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:16px Plex,sans-serif;width:100%}
+</style>
+<div class="sheet hide" id="pickSheet">
+  <div class="box">
+    <div class="pickhead"><div class="h2" style="margin:0" data-t="pickTitle"></div><button class="btn gh" id="pickClose" data-t="close" style="min-height:40px"></button></div>
+    <input class="search" id="citySearch" type="search" autocomplete="off" data-tp="searchCity">
+    <button class="btn gh" id="gpsBtn" data-t="useGps" style="width:100%;margin-top:8px"></button>
+    <div class="small" id="pickMsg" style="color:var(--goldink);min-height:20px;margin-top:6px"></div>
+    <ul class="clist" id="cityList"></ul>
+    <details>
+      <summary data-t="manual"></summary>
+      <div class="coords"><input id="inLat" inputmode="decimal" data-tp="lat"><input id="inLng" inputmode="decimal" data-tp="lng"></div>
+      <button class="btn" id="saveCoords" data-t="saveCoords" style="width:100%"></button>
+    </details>
+  </div>
+</div>
 <div class="sheet hide" id="alertSheet">
   <div class="box alertbox">
     <div class="mute" id="alSub"></div>
@@ -291,6 +316,7 @@ select{min-height:48px;border-radius:12px;border:1px solid var(--line);backgroun
 
 <script src="adhan.umd.min.js"></script>
 <script src="content.js"></script>
+<script src="cities.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
