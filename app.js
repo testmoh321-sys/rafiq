@@ -651,5 +651,11 @@ setInterval(() => {
 }, 1000);
 setInterval(() => { if (!document.hidden) renderTimes(); }, 60e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshAll(); checkAlerts(); } });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  const hadCtrl = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js').then(r => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); });
+  }).catch(() => {});
+}
 }
