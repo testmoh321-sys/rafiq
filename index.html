@@ -333,8 +333,11 @@ select{min-height:48px;border-radius:12px;border:1px solid var(--line);backgroun
 .clist button.on{background:var(--soft);border-radius:10px}
 .clist .cn{font-weight:600}.clist .cc{color:var(--mute);font-size:14px}
 .pickhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+details{margin-top:2px;border-bottom:1px solid var(--line);padding-bottom:6px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--goldink)}
+.gsteps{margin:6px 0 8px;padding-inline-start:22px;font-size:14px;line-height:1.7}
+.gsteps li{margin-bottom:4px}
+.pasterow{display:flex;gap:8px;margin-top:8px}.pasterow .search{flex:1}
 .coords{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .coords input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:16px Plex,sans-serif;width:100%}
 </style>
@@ -346,13 +349,20 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
     <div class="small" id="pickMsg" style="color:var(--goldink);margin-top:4px"></div>
     </div>
     <div class="pickscroll">
-    <ul class="clist" id="cityList"></ul>
-    <button class="btn gh" id="gpsBtn" data-t="useGps" style="width:100%;margin-top:12px"></button>
-    <details>
+    <details id="manDet">
       <summary data-t="manual"></summary>
-      <div class="coords"><input id="inLat" inputmode="decimal" data-tp="lat"><input id="inLng" inputmode="decimal" data-tp="lng"></div>
+      <ol class="gsteps">
+        <li data-t="g1"></li><li data-t="g2"></li><li data-t="g3"></li><li data-t="g4"></li>
+      </ol>
+      <div class="small mute" data-t="gEx"></div>
+      <div class="pasterow"><input id="inCoords" class="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="21.422487, 39.826206" dir="auto"><button class="btn gh" id="pasteBtn" data-t="paste"></button></div>
+      <input id="inName" class="search" style="margin-top:8px" autocomplete="off" data-tp="placeName">
+      <div class="small" id="coordPrev" style="margin:8px 0;min-height:20px"></div>
       <button class="btn" id="saveCoords" data-t="saveCoords" style="width:100%"></button>
+      <button class="btn gh" id="gpsBtn" data-t="useGps" style="width:100%;margin-top:10px"></button>
     </details>
+    <ul class="clist" id="cityList"></ul>
+
     </div>
   </div>
 </div>

@@ -18,7 +18,7 @@ const T = {
   inAppAlerts:'تنبيه عند دخول وقت الصلاة (والتطبيق مفتوح)', sound:'صوت التنبيه (نغمة قصيرة)',
   notifNote:'ملاحظة: الآيفون لا يسمح لتطبيقات الويب بإطلاق إشعار والتطبيق مغلق، فالتنبيه يظهر عندما يكون التطبيق مفتوحًا.', theme:'المظهر', thAuto:'تلقائي (حسب الجوال)', thLight:'فاتح (نهاري)', thDark:'داكن (ليلي)',
   done:'تم', credits:'نص القرآن: الرسم العثماني من موسوعة القرآن الكريم (quranenc.com). الترجمة الإنجليزية: محمد مارمادوك بكثال. حساب المواقيت: مكتبة Adhan.',
-  snooze:'ذكّرني بعد ٥ دقائق', close:'إغلاق', auto:'تلقائي حسب منطقتك', shafi:'الجمهور (شافعي، مالكي، حنبلي)', hanafi:'حنفي',
+  snooze:'ذكّرني بعد ٥ دقائق', close:'إغلاق', auto:'تلقائي حسب منطقتك', shafiShort:'الجمهور', hanafiShort:'حنفي', shafi:'الجمهور (شافعي، مالكي، حنبلي)', hanafi:'حنفي',
   fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', jumuah:'الجمعة', asr:'العصر', maghrib:'المغرب', isha:'العشاء',
   next:'الصلاة القادمة', at:'الساعة', methodIs:'طريقة الحساب:', prayedQ:'هل صليت {p}؟', yes:'نعم، صليت', notYet:'ليس بعد', dontForget:'لا تنسَ صلاة {p}، الصلاة نور.',
   timeFor:'حان الآن وقت صلاة {p}', reminder:'تذكير', remind2:'لا تنسَ صلاة {p}',
@@ -28,7 +28,7 @@ const T = {
   cont:'تابع القراءة', bmTip:'اضغط على أي آية لحفظ موضعك.', bmSaved:'تم حفظ موضعك: {s}، آية {a}', bmRemoved:'تم إلغاء العلامة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
   progress:'{d} من {t}', dua:'دعاء', hadith:'حديث شريف', wisdom:'حكمة', paused:'متوقف', swipeHint:'اسحب يمينًا أو يسارًا', loadErr:'تعذّر التحميل، تأكد من الاتصال وحاول مجددًا.',
   myLoc:'موقعي الحالي', friTitle:'جمعة مباركة', kahfQ:'هل قرأت سورة الكهف اليوم؟', openKahf:'افتح سورة الكهف', salQ:'هل صليت على النبي ﷺ؟', salYes:'اللهم صلِّ على محمد ﷺ', friList:'قائمة الجمعة', kahf:'قراءة سورة الكهف', salat:'الصلاة على النبي ﷺ', times:'{n} مرة', salNext:'سيعود التذكير بعد ربع ساعة',
-  seasons:'مواسم الصيام', ramadan:'رمضان', ramadanDay:'اليوم {d} من رمضان', white:'الأيام البيض ({m})', ashura:'يوم عاشوراء', tasua:'يوم تاسوعاء', arafah:'يوم عرفة', fitr:'عيد الفطر', adha:'عيد الأضحى', monthu:'صيام {d}', mon:'الاثنين', thu:'الخميس', today:'اليوم', tomorrow:'غدًا', calNote:'حسب تقويم أم القرى، وقد يختلف يومًا حسب رؤية الهلال في بلدك.', untilRam:'باقي على رمضان', dayUnit:'يوم', digits:'الأرقام', digArab:'عربية (١٢٣)', digLatn:'إنجليزية (123)', ayahRes:'نتائج في نص الآيات ({n})', ayahMore:'أول {n} نتيجة فقط، اكتب كلمات أكثر لتضييق البحث.', surahRes:'السور', ayahOf:'آية {n}', searching:'جارٍ البحث في الآيات…', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'إدخال الإحداثيات يدويًا', lat:'خط العرض', lng:'خط الطول', saveCoords:'حفظ الإحداثيات', badCoords:'أدخل أرقامًا صحيحة', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
+  seasons:'مواسم الصيام', ramadan:'رمضان', ramadanDay:'اليوم {d} من رمضان', white:'الأيام البيض ({m})', ashura:'يوم عاشوراء', tasua:'يوم تاسوعاء', arafah:'يوم عرفة', fitr:'عيد الفطر', adha:'عيد الأضحى', monthu:'صيام {d}', mon:'الاثنين', thu:'الخميس', today:'اليوم', tomorrow:'غدًا', calNote:'حسب تقويم أم القرى، وقد يختلف يومًا حسب رؤية الهلال في بلدك.', untilRam:'باقي على رمضان', dayUnit:'يوم', digits:'الأرقام', digArab:'عربية (١٢٣)', digLatn:'إنجليزية (123)', ayahRes:'نتائج في نص الآيات ({n})', ayahMore:'أول {n} نتيجة فقط، اكتب كلمات أكثر لتضييق البحث.', surahRes:'السور', ayahOf:'آية {n}', searching:'جارٍ البحث في الآيات…', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'مدينتك مش موجودة؟ اضغط هنا', saveCoords:'حفظ الموقع', badCoords:'ما قدرت أقرأ الإحداثيات. الصقها متل المثال: \u206621.422487, 39.826206\u2069', g1:'افتح تطبيق خرائط جوجل (Google Maps) وحدّد مكانك.', g2:'اضغط مطوّلًا على مكانك على الخريطة، فيظهر دبوس أحمر.', g3:'بتطلع الإحداثيات (رقمين) فوق بخانة البحث أو تحت بالبطاقة. اضغط عليها مطوّلًا وانسخها. وعالكمبيوتر: كليك يمين على المكان، ثم اضغط على الأرقام لتنسخها.', g4:'ارجع هون، والصقها بالخانة تحت، واضغط «حفظ الموقع».', gEx:'مثال: \u206621.422487, 39.826206\u2069', paste:'لصق', pasteHint:'اضغط مطوّلًا على الخانة واختر «لصق».', placeName:'اسم المكان (اختياري)، مثلًا: بيتي', coordOk:'✓ تمام: {c} · التوقيت: {z}', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
  en: {appName:'Rafiq', fallbackMsg:"Couldn't get your location, so times are for Makkah for now.", useMyLoc:'Use my location',
   todayTimes:"Today's prayer times", calTitle:'Adhan alerts on a locked phone',
   calDesc:'Add 30 days of prayer times to your iPhone Calendar, with an alert at each prayer that reaches you even when the phone is locked. Repeat every month.',
@@ -40,7 +40,7 @@ const T = {
   inAppAlerts:'Alert at prayer time (while app is open)', sound:'Alert sound (short chime)',
   notifNote:"Note: iPhone doesn't let web apps send notifications while closed, so alerts show while the app is open.", theme:'Appearance', thAuto:'Automatic (match phone)', thLight:'Light', thDark:'Dark',
   done:'Done', credits:"Qur'an text: Uthmani script from The Noble Qur'an Encyclopedia (quranenc.com). English translation: Marmaduke Pickthall. Prayer times: Adhan library.",
-  snooze:'Remind me in 5 min', close:'Close', auto:'Automatic for your region', shafi:"Standard (Shafi'i, Maliki, Hanbali)", hanafi:'Hanafi',
+  snooze:'Remind me in 5 min', close:'Close', auto:'Automatic for your region', shafiShort:'Standard', hanafiShort:'Hanafi', shafi:"Standard (Shafi'i, Maliki, Hanbali)", hanafi:'Hanafi',
   fajr:'Fajr', sunrise:'Sunrise', dhuhr:'Dhuhr', jumuah:"Jumu'ah", asr:'Asr', maghrib:'Maghrib', isha:'Isha',
   next:'Next prayer', at:'at', methodIs:'Method:', prayedQ:'Did you pray {p}?', yes:'Yes, I prayed', notYet:'Not yet', dontForget:"Don't forget to pray {p}. Prayer is light.",
   timeFor:"It's time for {p}", reminder:'Reminder', remind2:"Don't forget {p}",
@@ -50,7 +50,7 @@ const T = {
   cont:'Continue reading', bmTip:'Tap any verse to save your place.', bmSaved:'Saved your place: {s}, verse {a}', bmRemoved:'Bookmark removed', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
   progress:'{d} of {t}', dua:'Supplication', hadith:'Hadith', wisdom:'Wisdom', paused:'Paused', swipeHint:'Swipe left or right', loadErr:"Couldn't load. Check your connection and try again.",
   myLoc:'My location', friTitle:"Jumu'ah Mubarak", kahfQ:'Did you read Surat al-Kahf today?', openKahf:'Open Surat al-Kahf', salQ:'Did you send blessings on the Prophet ﷺ?', salYes:'Allahumma salli ala Muhammad ﷺ', friList:'Friday checklist', kahf:'Read Surat al-Kahf', salat:'Blessings on the Prophet ﷺ', times:'{n}×', salNext:"I'll remind you again in 15 minutes",
-  seasons:'Fasting days', ramadan:'Ramadan', ramadanDay:'Day {d} of Ramadan', white:'White days ({m})', ashura:'Day of Ashura', tasua:"Day of Tasu'a", arafah:'Day of Arafah', fitr:'Eid al-Fitr', adha:'Eid al-Adha', monthu:'{d} fast', mon:'Monday', thu:'Thursday', today:'Today', tomorrow:'Tomorrow', calNote:'Based on the Umm al-Qura calendar; may differ by a day with local moon sighting.', untilRam:'Until Ramadan', dayUnit:'days', digits:'Numbers', digArab:'Arabic (١٢٣)', digLatn:'English (123)', ayahRes:'Matches in verses ({n})', ayahMore:'Showing the first {n} only. Type more words to narrow it down.', surahRes:'Surahs', ayahOf:'verse {n}', searching:'Searching verses…', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'Enter coordinates manually', lat:'Latitude', lng:'Longitude', saveCoords:'Save coordinates', badCoords:'Enter valid numbers', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
+  seasons:'Fasting days', ramadan:'Ramadan', ramadanDay:'Day {d} of Ramadan', white:'White days ({m})', ashura:'Day of Ashura', tasua:"Day of Tasu'a", arafah:'Day of Arafah', fitr:'Eid al-Fitr', adha:'Eid al-Adha', monthu:'{d} fast', mon:'Monday', thu:'Thursday', today:'Today', tomorrow:'Tomorrow', calNote:'Based on the Umm al-Qura calendar; may differ by a day with local moon sighting.', untilRam:'Until Ramadan', dayUnit:'days', digits:'Numbers', digArab:'Arabic (١٢٣)', digLatn:'English (123)', ayahRes:'Matches in verses ({n})', ayahMore:'Showing the first {n} only. Type more words to narrow it down.', surahRes:'Surahs', ayahOf:'verse {n}', searching:'Searching verses…', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'City not listed? Tap here', saveCoords:'Save location', badCoords:"Couldn't read the coordinates. Paste them like the example: 21.422487, 39.826206", g1:'Open Google Maps.', g2:'Press and hold on your location until a red pin appears.', g3:'The coordinates (two numbers) show in the search bar at the top or in the card at the bottom. Press and hold to copy them. On a computer: right-click the place, then click the numbers to copy.', g4:'Come back here, paste them below, and tap “Save location”.', gEx:'Example: 21.422487, 39.826206', paste:'Paste', pasteHint:'Press and hold the box and choose “Paste”.', placeName:'Place name (optional), e.g. Home', coordOk:'✓ Got it: {c} · Time zone: {z}', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
 };
 const METHODS = [
  ['MuslimWorldLeague','رابطة العالم الإسلامي','Muslim World League'],
@@ -66,8 +66,9 @@ const METHODS = [
 
 /* ---------- state ---------- */
 const KEY = 'rafiq.v1';
-let S = {fri:{}, theme:'auto', lang:'ar', coords:null, method:'auto', madhab:'shafi', alerts:true, sound:true, prayed:{}, alerted:{}, asked:{}, dk:{}, lastSurah:null, qfs:26, snooze:null};
+let S = {madhab:'auto', fri:{}, theme:'auto', lang:'ar', coords:null, method:'auto', alerts:true, sound:true, prayed:{}, alerted:{}, asked:{}, dk:{}, lastSurah:null, qfs:26, snooze:null};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+if (!S.madhabV2) { if (S.madhab === 'shafi') S.madhab = 'auto'; S.madhabV2 = true; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const t = (k, v = {}) => (T[S.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
 const nu = () => S.digits || (S.lang === 'ar' ? 'arab' : 'latn');
@@ -98,12 +99,15 @@ function autoMethod() {
   if (/^America\/(?!Argentina|Sao_Paulo|Bogota|Lima|Santiago|Caracas)/.test(tz)) return 'NorthAmerica';
   return 'MuslimWorldLeague';
 }
+const HANAFI_TZ = ['Asia/Karachi','Asia/Kolkata','Asia/Calcutta','Asia/Dhaka','Asia/Kabul','Europe/Istanbul','Asia/Tashkent','Asia/Samarkand','Asia/Dushanbe','Asia/Bishkek','Asia/Almaty'];
+const autoMadhab = () => HANAFI_TZ.includes(TZ()) ? 'hanafi' : 'shafi';
+const madhabName = () => S.madhab === 'auto' ? autoMadhab() : S.madhab;
 const methodName = () => S.method === 'auto' ? autoMethod() : S.method;
 const coords = () => S.coords || {...MAKKAH, fallback: true};
 function times(date) {
   const c = new adhan.Coordinates(coords().lat, coords().lng);
   const p = adhan.CalculationMethod[methodName()]();
-  p.madhab = S.madhab === 'hanafi' ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi;
+  p.madhab = madhabName() === 'hanafi' ? adhan.Madhab.Hanafi : adhan.Madhab.Shafi;
   try { p.highLatitudeRule = adhan.HighLatitudeRule.recommended(c); } catch (e) {}
   return new adhan.PrayerTimes(c, date, p);
 }
@@ -168,7 +172,7 @@ function renderTimes() {
       <button class="chk ${pr[p] ? 'on' : ''}" data-p="${p}" aria-label="${esc(pname(p))}" aria-pressed="${!!pr[p]}"><span>${pr[p] ? chkSvg : ''}</span></button>
       <span class="n">${esc(pname(p, day))}</span><span class="t">${esc(fmtTime(pt[p]))}</span></li>`).join('');
   const mm = METHODS.find(m => m[0] === methodName());
-  $('#methodLine').textContent = `${t('methodIs')} ${mm ? mm[S.lang === 'ar' ? 1 : 2] : ''} · ${t(S.madhab)}`;
+  $('#methodLine').textContent = `${t('methodIs')} ${mm ? mm[S.lang === 'ar' ? 1 : 2] : ''} · ${t(madhabName())}`;
   $('#locNotice').classList.toggle('hide', !!(S.coords && !S.coords.fallback));
   renderAsk(); renderFriday(); renderSeasons();
 }
@@ -355,10 +359,56 @@ $('#cityList').addEventListener('click', e => {
 $('#gpsBtn').addEventListener('click', locate);
 $('#pickClose').addEventListener('click', closePicker);
 $('#pickSheet').addEventListener('click', e => { if (e.target.id === 'pickSheet') closePicker(); });
+function parseCoords(raw) {
+  let x = String(raw || '').trim();
+  if (!x) return null;
+  x = x.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+       .replace(/٫/g, '.').replace(/[،؛]/g, ',').replace(/[−–—]/g, '-').replace(/‏|‎|؜/g, '');
+  let m = x.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/) || x.match(/[?&](?:q|query|ll|center|destination)=(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+  let la, lo;
+  if (m) { la = +m[1]; lo = +m[2]; }
+  else {
+    const dms = [...x.matchAll(/(\d+(?:\.\d+)?)\s*°\s*(?:(\d+(?:\.\d+)?)\s*['′’]\s*)?(?:(\d+(?:\.\d+)?)\s*["″”]\s*)?\s*([NSEWnsewشجقغ])/g)];
+    if (dms.length >= 2) {
+      const v = d => { let n = +d[1] + (+(d[2] || 0)) / 60 + (+(d[3] || 0)) / 3600; if (/[SWswجغ]/.test(d[4])) n = -n; return {n, lat: /[NSnsشج]/.test(d[4])}; };
+      const a = v(dms[0]), b2 = v(dms[1]);
+      la = a.lat ? a.n : b2.n; lo = a.lat ? b2.n : a.n;
+    } else {
+      const nums = x.match(/-?\d+(?:\.\d+)?/g);
+      if (!nums || nums.length < 2) return null;
+      la = +nums[0]; lo = +nums[1];
+    }
+  }
+  if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) return null;
+  return {lat: Math.round(la * 1e6) / 1e6, lng: Math.round(lo * 1e6) / 1e6};
+}
+function guessTz(la, lo) {
+  let best = null, bd = 1e9; const rad = v => v * Math.PI / 180;
+  for (const c of CITIES) {
+    const h = Math.sin(rad(c[4] - la) / 2) ** 2 + Math.cos(rad(la)) * Math.cos(rad(c[4])) * Math.sin(rad(c[5] - lo) / 2) ** 2;
+    const d = 2 * 6371 * Math.asin(Math.sqrt(h)); if (d < bd) { bd = d; best = c; }
+  }
+  return bd < 1500 ? best[6] : DEVTZ;
+}
+function coordPreview() {
+  const p = parseCoords($('#inCoords').value), el = $('#coordPrev');
+  if (!$('#inCoords').value.trim()) { el.textContent = ''; return null; }
+  if (!p) { el.style.color = '#c0392b'; el.textContent = t('badCoords'); return null; }
+  el.style.color = 'var(--ok)';
+  el.textContent = t('coordOk', {c: `⁦${dig(p.lat)}, ${dig(p.lng)}⁩`, z: guessTz(p.lat, p.lng)});
+  return p;
+}
+$('#inCoords').addEventListener('input', coordPreview);
+$('#pasteBtn').addEventListener('click', async () => {
+  try { const txt = await navigator.clipboard.readText(); if (txt) { $('#inCoords').value = txt; coordPreview(); return; } } catch (e) {}
+  $('#inCoords').focus(); $('#pickMsg').textContent = t('pasteHint');
+});
 $('#saveCoords').addEventListener('click', () => {
-  const la = parseFloat($('#inLat').value.replace(',', '.')), lo = parseFloat($('#inLng').value.replace(',', '.'));
-  if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) { $('#pickMsg').textContent = t('badCoords'); return; }
-  setCoords({lat: la, lng: lo, tz: DEVTZ}); closePicker();
+  const p = coordPreview();
+  if (!p) { $('#coordPrev').style.color = '#c0392b'; $('#coordPrev').textContent = t('badCoords'); return; }
+  const nm = $('#inName').value.trim().slice(0, 40);
+  setCoords({lat: p.lat, lng: p.lng, tz: guessTz(p.lat, p.lng), name: nm}); closePicker();
+  $('#inCoords').value = ''; $('#inName').value = ''; $('#coordPrev').textContent = '';
 });
 $('#retryLoc').addEventListener('click', openPicker);
 
@@ -589,6 +639,7 @@ function renderSettings() {
   $('#selMethod').innerHTML = `<option value="auto">${esc(t('auto'))} (${esc(am[S.lang === 'ar' ? 1 : 2])})</option>` + METHODS.map(m => `<option value="${m[0]}">${esc(m[S.lang === 'ar' ? 1 : 2])}</option>`).join('');
   $('#selMethod').value = S.method;
   $('#selMadhab').innerHTML = `<option value="shafi">${esc(t('shafi'))}</option><option value="hanafi">${esc(t('hanafi'))}</option>`;
+  $('#selMadhab').innerHTML = `<option value="auto">${esc(t('auto'))} (${esc(t(autoMadhab() === 'hanafi' ? 'hanafiShort' : 'shafiShort'))})</option>` + $('#selMadhab').innerHTML;
   $('#selMadhab').value = S.madhab;
   $('#selDigits').innerHTML = `<option value="arab">${esc(t('digArab'))}</option><option value="latn">${esc(t('digLatn'))}</option>`;
   $('#selDigits').value = nu();
