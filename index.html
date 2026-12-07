@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>try{var m=(JSON.parse(localStorage.getItem('rafiq.v1')||'{}').theme)||'auto';document.documentElement.dataset.mode=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m}catch(e){}</script>
 <style>
 @font-face{font-family:Plex;font-weight:400;src:url(fonts/plex-ar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Plex;font-weight:600;src:url(fonts/plex-ar-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
@@ -26,11 +27,13 @@
   --ok:#1f7a55;--shadow:0 1px 2px rgb(0 0 0/.05),0 6px 20px rgb(14 59 58/.07);
   --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0a1716;--card:#112321;--ink:#eef3f1;--mute:#9db0ad;--line:#1f3633;--soft:#152b29;--goldink:#e2aa3e;--teal:#0b2a29;--teal2:#123c3a;--shadow:none}}
+:root{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark;
+  --bg:#0a1716;--card:#112321;--ink:#eef3f1;--mute:#9db0ad;--line:#1f3633;--soft:#152b29;--goldink:#e2aa3e;--teal:#0b2a29;--teal2:#123c3a;--shadow:none}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Plex,system-ui,-apple-system,sans-serif;overflow-x:clip}
 body{padding-bottom:calc(76px + var(--sb))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:var(--teal);z-index:30}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .ar{font-family:Mushaf,Plex,serif}
@@ -77,8 +80,12 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .btn.gh{background:var(--soft);color:var(--ink)}
 .btn.gold{background:var(--gold);color:#1d1503}
 .row{display:flex;gap:8px;flex-wrap:wrap}
+.ask{border-color:var(--gold)}
+.ask .remind{background:#fff6e2;color:#5b3d05;border-radius:12px;padding:10px 12px;margin:-2px 0 12px;font-weight:600;font-size:15px}
+[data-mode=dark] .ask .remind{background:#2a2210;color:#f3d79c}
+.remind.pulse{animation:pulse .5s ease}@keyframes pulse{40%{transform:scale(1.03)}}
 .notice{background:#fff6e2;color:#5b3d05;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-@media (prefers-color-scheme:dark){.notice{background:#2a2210;color:#f3d79c}}
+[data-mode=dark] .notice{background:#2a2210;color:#f3d79c}
 </style>
 
 <main>
@@ -124,12 +131,6 @@ main{max-width:640px;margin:0 auto;padding:16px}
     <div class="dots" id="ddots"></div>
   </div>
 
-  <div class="card">
-    <div class="h2" data-t="calTitle"></div>
-    <p class="small mute" style="margin:0 0 10px" data-t="calDesc"></p>
-    <button class="btn" id="calBtn" data-t="calBtn"></button>
-    <p class="small mute hide" id="calHelp" style="margin:10px 0 0" data-t="calHelp"></p>
-  </div>
 </section>
 
 <!-- QIBLA -->
@@ -183,7 +184,7 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .sinfo{flex:1}
 .sinfo .en{font-size:13px;color:var(--mute)}
 .sar{font-family:Mushaf,serif;font-size:22px}
-.rhead{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.rhead{display:flex;align-items:center;gap:8px;position:sticky;top:var(--st);background:var(--bg);padding:8px 0;z-index:2}
 .rhead .t{flex:1;text-align:center;font-weight:700}
 .bsm{text-align:center;font-family:Mushaf,serif;font-size:26px;margin:6px 0 14px}
 .ayah{padding:12px 2px;border-bottom:1px solid var(--line)}
@@ -191,12 +192,19 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .ayah .e{font-size:15px;color:var(--mute);margin-top:4px;direction:ltr;text-align:left}
 .am{color:var(--goldink);font-size:.8em;white-space:nowrap}
 .cont{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ares{display:flex;flex-direction:column;gap:4px;width:100%;text-align:start;padding:12px 2px;border-bottom:1px solid var(--line);min-height:56px}
+.ares:last-child{border-bottom:0}
+.ameta{font-size:13px;font-weight:600;color:var(--goldink)}
+.atext{font-family:Mushaf,serif;font-size:20px;line-height:1.9;direction:rtl;text-align:right;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.aen{font-size:14px;color:var(--mute);direction:ltr;text-align:left}
+.ayah.hl{background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:12px;transition:background 2s}
 </style>
 <section class="view" id="v-quran">
   <div id="qList">
     <div id="contRead"></div>
     <input class="search" id="qsearch" type="search" autocomplete="off" data-tp="searchSurah">
-    <div class="card" style="margin-top:12px;padding:4px 14px"><ul class="slist" id="slist"></ul></div>
+    <div class="card" id="slistCard" style="margin-top:12px;padding:4px 14px"><ul class="slist" id="slist"></ul></div>
+    <div id="ayahRes"></div>
   </div>
   <div id="qRead" class="hide">
     <div class="rhead">
@@ -215,7 +223,8 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:12px}
 .seg button{min-height:44px;border-radius:10px;font-weight:600}
 .seg button.on{background:var(--card);box-shadow:var(--shadow)}
-.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:4px 0 14px}
+.dkhead{position:sticky;top:var(--st);z-index:5;background:var(--bg);padding:8px 0 2px;margin:0 -16px 12px;padding-inline:16px;box-shadow:0 6px 10px -8px rgb(0 0 0/.15)}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0 8px}
 .prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .dk{transition:opacity .3s}
 .dk.done{opacity:.55}
@@ -231,8 +240,10 @@ main{max-width:640px;margin:0 auto;padding:16px}
 </style>
 <section class="view" id="v-adhkar">
   <div class="seg"><button id="segM" data-t="morning"></button><button id="segE" data-t="evening"></button></div>
-  <div class="row" style="justify-content:space-between;align-items:center"><span class="small mute" id="dprog"></span><button class="btn gh" id="resetDk" data-t="reset" style="min-height:36px"></button></div>
-  <div class="prog"><i id="dbar"></i></div>
+  <div class="dkhead">
+    <div class="row" style="justify-content:space-between;align-items:center"><span style="font-weight:700" id="dprog"></span><button class="btn gh" id="resetDk" data-t="reset" style="min-height:36px"></button></div>
+    <div class="prog"><i id="dbar"></i></div>
+  </div>
   <div id="dklist"></div>
 </section>
 </main>
@@ -243,7 +254,7 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;font-size:12px;color:var(--mute);font-weight:600}
 .tabs svg{width:24px;height:24px}
 .tabs button.on{color:var(--teal2)}
-@media (prefers-color-scheme:dark){.tabs button.on{color:var(--gold)}}
+[data-mode=dark] .tabs button.on{color:var(--gold)}
 </style>
 <nav class="tabs" id="tabs">
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V11l8-7 8 7v10h-5v-6H9v6z"/><path d="M12 2v2"/></svg><span data-t="tabHome"></span></button>
@@ -273,6 +284,8 @@ select{min-height:48px;border-radius:12px;border:1px solid var(--line);backgroun
     <div class="field"><label data-t="location"></label><div class="small mute" id="setLoc"></div><button class="btn gh" id="setLocBtn" data-t="updateLoc" style="margin-top:6px"></button></div>
     <div class="field"><label for="selMethod" data-t="method"></label><select id="selMethod"></select></div>
     <div class="field"><label for="selMadhab" data-t="asrCalc"></label><select id="selMadhab"></select></div>
+    <div class="field"><label for="selDigits" data-t="digits"></label><select id="selDigits"></select></div>
+    <div class="field"><label for="selTheme" data-t="theme"></label><select id="selTheme"></select></div>
     <div class="tog"><span data-t="inAppAlerts"></span><button class="sw" id="swAlerts" role="switch" aria-label="alerts"></button></div>
     <div class="tog"><span data-t="sound"></span><button class="sw" id="swSound" role="switch" aria-label="sound"></button></div>
     <p class="small mute" data-t="notifNote"></p>

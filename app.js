@@ -12,43 +12,43 @@ const T = {
   calDesc:'أضف مواقيت الصلاة لثلاثين يومًا إلى تقويم الآيفون، مع تنبيه عند وقت كل صلاة يصلك حتى والجوال مقفل. كرّر ذلك كل شهر.',
   calBtn:'أضف المواقيت إلى التقويم', calHelp:'إذا لم يفتح التقويم: افتح الرابط في Safari واضغط الزر مرة أخرى، ثم اختر «إضافة الكل».',
   startCompass:'تشغيل البوصلة', compassTip:'أمسك الجوال بشكل مسطّح وبعيدًا عن المعادن والمغناطيس.',
-  searchSurah:'ابحث عن سورة بالاسم أو الرقم…', morning:'أذكار الصباح', evening:'أذكار المساء', reset:'إعادة',
+  searchSurah:'ابحث باسم السورة أو رقمها أو نص الآية…', morning:'أذكار الصباح', evening:'أذكار المساء', reset:'إعادة',
   tabHome:'الرئيسية', tabQibla:'القبلة', tabQuran:'القرآن', tabAdhkar:'الأذكار',
   settings:'الإعدادات', location:'الموقع', updateLoc:'تغيير المدينة', method:'طريقة الحساب', asrCalc:'حساب العصر',
-  inAppAlerts:'تنبيه داخل التطبيق عند الأذان', sound:'صوت التنبيه',
-  notifNote:'الآيفون لا يسمح لتطبيقات الويب بإطلاق إشعار والتطبيق مغلق، لذلك استخدم زر «أضف المواقيت إلى التقويم» في الرئيسية للتنبيه والجوال مقفل.',
+  inAppAlerts:'تنبيه عند دخول وقت الصلاة (والتطبيق مفتوح)', sound:'صوت التنبيه (نغمة قصيرة)',
+  notifNote:'ملاحظة: الآيفون لا يسمح لتطبيقات الويب بإطلاق إشعار والتطبيق مغلق، فالتنبيه يظهر عندما يكون التطبيق مفتوحًا.', theme:'المظهر', thAuto:'تلقائي (حسب الجوال)', thLight:'فاتح (نهاري)', thDark:'داكن (ليلي)',
   done:'تم', credits:'نص القرآن: الرسم العثماني من موسوعة القرآن الكريم (quranenc.com). الترجمة الإنجليزية: محمد مارمادوك بكثال. حساب المواقيت: مكتبة Adhan.',
   snooze:'ذكّرني بعد ٥ دقائق', close:'إغلاق', auto:'تلقائي حسب منطقتك', shafi:'الجمهور (شافعي، مالكي، حنبلي)', hanafi:'حنفي',
   fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', jumuah:'الجمعة', asr:'العصر', maghrib:'المغرب', isha:'العشاء',
-  next:'الصلاة القادمة', at:'الساعة', methodIs:'طريقة الحساب:', prayedQ:'هل صليت {p}؟', yes:'نعم، صليت', notYet:'ليس بعد',
+  next:'الصلاة القادمة', at:'الساعة', methodIs:'طريقة الحساب:', prayedQ:'هل صليت {p}؟', yes:'نعم، صليت', notYet:'ليس بعد', dontForget:'لا تنسَ صلاة {p}، الصلاة نور.',
   timeFor:'حان الآن وقت صلاة {p}', reminder:'تذكير', remind2:'لا تنسَ صلاة {p}',
   qiblaFrom:'اتجاه القبلة {d}° من الشمال', dist:'المسافة إلى الكعبة: {k} كم', aligned:'أنت باتجاه القبلة ✓',
   right:'استدر يمينًا {d}°', left:'استدر يسارًا {d}°', noSensor:'البوصلة غير متاحة هنا. استخدم الدرجة أعلاه مع تطبيق البوصلة في الآيفون.',
   denied:'لم يُسمح بالوصول للبوصلة. فعّلها من إعدادات Safari ثم حاول مجددًا.', compassOn:'البوصلة تعمل',
   cont:'تابع القراءة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
   progress:'{d} من {t}', dua:'دعاء', hadith:'حديث شريف', wisdom:'حكمة', paused:'متوقف', swipeHint:'اسحب يمينًا أو يسارًا', loadErr:'تعذّر التحميل، تأكد من الاتصال وحاول مجددًا.',
-  myLoc:'موقعي الحالي', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'إدخال الإحداثيات يدويًا', lat:'خط العرض', lng:'خط الطول', saveCoords:'حفظ الإحداثيات', badCoords:'أدخل أرقامًا صحيحة', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
+  myLoc:'موقعي الحالي', digits:'الأرقام', digArab:'عربية (١٢٣)', digLatn:'إنجليزية (123)', ayahRes:'نتائج في نص الآيات ({n})', ayahMore:'أول {n} نتيجة فقط، اكتب كلمات أكثر لتضييق البحث.', surahRes:'السور', ayahOf:'آية {n}', searching:'جارٍ البحث في الآيات…', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'إدخال الإحداثيات يدويًا', lat:'خط العرض', lng:'خط الطول', saveCoords:'حفظ الإحداثيات', badCoords:'أدخل أرقامًا صحيحة', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
  en: {appName:'Rafiq', fallbackMsg:"Couldn't get your location, so times are for Makkah for now.", useMyLoc:'Use my location',
   todayTimes:"Today's prayer times", calTitle:'Adhan alerts on a locked phone',
   calDesc:'Add 30 days of prayer times to your iPhone Calendar, with an alert at each prayer that reaches you even when the phone is locked. Repeat every month.',
   calBtn:'Add prayer times to Calendar', calHelp:"If Calendar didn't open: open the link in Safari, tap the button again, then choose “Add All”.",
   startCompass:'Start compass', compassTip:'Hold the phone flat, away from metal and magnets.',
-  searchSurah:'Search surah by name or number…', morning:'Morning', evening:'Evening', reset:'Reset',
+  searchSurah:'Search surah name, number, or verse text…', morning:'Morning', evening:'Evening', reset:'Reset',
   tabHome:'Home', tabQibla:'Qibla', tabQuran:'Quran', tabAdhkar:'Adhkar',
   settings:'Settings', location:'Location', updateLoc:'Change city', method:'Calculation method', asrCalc:'Asr calculation',
-  inAppAlerts:'In-app alert at adhan time', sound:'Alert sound',
-  notifNote:"iPhone doesn't let web apps send notifications while closed, so use “Add prayer times to Calendar” on the home screen for alerts on a locked phone.",
+  inAppAlerts:'Alert at prayer time (while app is open)', sound:'Alert sound (short chime)',
+  notifNote:"Note: iPhone doesn't let web apps send notifications while closed, so alerts show while the app is open.", theme:'Appearance', thAuto:'Automatic (match phone)', thLight:'Light', thDark:'Dark',
   done:'Done', credits:"Qur'an text: Uthmani script from The Noble Qur'an Encyclopedia (quranenc.com). English translation: Marmaduke Pickthall. Prayer times: Adhan library.",
   snooze:'Remind me in 5 min', close:'Close', auto:'Automatic for your region', shafi:"Standard (Shafi'i, Maliki, Hanbali)", hanafi:'Hanafi',
   fajr:'Fajr', sunrise:'Sunrise', dhuhr:'Dhuhr', jumuah:"Jumu'ah", asr:'Asr', maghrib:'Maghrib', isha:'Isha',
-  next:'Next prayer', at:'at', methodIs:'Method:', prayedQ:'Did you pray {p}?', yes:'Yes, I prayed', notYet:'Not yet',
+  next:'Next prayer', at:'at', methodIs:'Method:', prayedQ:'Did you pray {p}?', yes:'Yes, I prayed', notYet:'Not yet', dontForget:"Don't forget to pray {p}. Prayer is light.",
   timeFor:"It's time for {p}", reminder:'Reminder', remind2:"Don't forget {p}",
   qiblaFrom:'Qibla is {d}° from north', dist:'Distance to the Kaaba: {k} km', aligned:'You are facing the Qibla ✓',
   right:'Turn right {d}°', left:'Turn left {d}°', noSensor:'Compass not available here. Use the degree above with the iPhone Compass app.',
   denied:'Compass access was denied. Allow Motion & Orientation in Safari settings and try again.', compassOn:'Compass on',
   cont:'Continue reading', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
   progress:'{d} of {t}', dua:'Supplication', hadith:'Hadith', wisdom:'Wisdom', paused:'Paused', swipeHint:'Swipe left or right', loadErr:"Couldn't load. Check your connection and try again.",
-  myLoc:'My location', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'Enter coordinates manually', lat:'Latitude', lng:'Longitude', saveCoords:'Save coordinates', badCoords:'Enter valid numbers', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
+  myLoc:'My location', digits:'Numbers', digArab:'Arabic (١٢٣)', digLatn:'English (123)', ayahRes:'Matches in verses ({n})', ayahMore:'Showing the first {n} only. Type more words to narrow it down.', surahRes:'Surahs', ayahOf:'verse {n}', searching:'Searching verses…', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'Enter coordinates manually', lat:'Latitude', lng:'Longitude', saveCoords:'Save coordinates', badCoords:'Enter valid numbers', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
 };
 const METHODS = [
  ['MuslimWorldLeague','رابطة العالم الإسلامي','Muslim World League'],
@@ -64,11 +64,13 @@ const METHODS = [
 
 /* ---------- state ---------- */
 const KEY = 'rafiq.v1';
-let S = {lang:'ar', coords:null, method:'auto', madhab:'shafi', alerts:true, sound:true, prayed:{}, alerted:{}, asked:{}, dk:{}, lastSurah:null, qfs:26, snooze:null};
+let S = {theme:'auto', lang:'ar', coords:null, method:'auto', madhab:'shafi', alerts:true, sound:true, prayed:{}, alerted:{}, asked:{}, dk:{}, lastSurah:null, qfs:26, snooze:null};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const t = (k, v = {}) => (T[S.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
-const loc = () => S.lang === 'ar' ? 'ar-u-nu-arab' : 'en-US';
+const nu = () => S.digits || (S.lang === 'ar' ? 'arab' : 'latn');
+const loc = () => (S.lang === 'ar' ? 'ar' : 'en-US') + '-u-nu-' + nu();
+const dig = x => nu() === 'arab' ? String(x).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(x).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const num = n => Number(n).toLocaleString(loc());
 const dkeyCivil = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const dkey = (inst = new Date()) => dkeyCivil(cityDay(inst));
@@ -135,7 +137,7 @@ function renderHero() {
   const now = new Date(), c = coords();
   const place = placeName();
   let hij = '';
-  try { hij = new Intl.DateTimeFormat(S.lang === 'ar' ? 'ar-SA-u-ca-islamic-umalqura-nu-arab' : 'en-u-ca-islamic-umalqura', {day:'numeric', month:'long', year:'numeric', timeZone: TZ()}).format(now); } catch (e) {}
+  try { hij = new Intl.DateTimeFormat((S.lang === 'ar' ? 'ar-SA' : 'en') + '-u-ca-islamic-umalqura-nu-' + nu(), {day:'numeric', month:'long', year:'numeric', timeZone: TZ()}).format(now); } catch (e) {}
   let greg = ''; try { greg = new Intl.DateTimeFormat(loc(), {weekday:'long', day:'numeric', month:'long', timeZone: TZ()}).format(now); } catch (e) {}
   $('#heroWrap').innerHTML = `<div class="hero">
     <button class="loc" id="heroLoc">${pinSvg}<span>${esc(place)}</span><span style="opacity:.7">▾</span></button>
@@ -153,7 +155,7 @@ function tickHero() {
   const nm = $('#hNm'); if (!nm) return;
   nm.textContent = pname(n.p, n.day);
   const cd = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
-  $('#hCd').textContent = S.lang === 'ar' ? cd.replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : cd;
+  $('#hCd').textContent = dig(cd);
   $('#hAt').textContent = `${t('at')} ${fmtTime(n.at)}`;
 }
 function renderTimes() {
@@ -177,11 +179,16 @@ $('#plist').addEventListener('click', e => {
 function renderAsk() {
   const now = new Date(), cur = currentPrayer(now), dk = dkey(now), box = $('#askPrayed');
   const a = S.asked[dk] || {};
-  if (!cur || (S.prayed[dk] || {})[cur.p] || now - cur.at < 15 * 60e3 || (a[cur.p] && now < a[cur.p])) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="card" style="border-color:var(--gold)"><div class="h2">${esc(t('prayedQ', {p: pname(cur.p, cityDay(now))}))}</div>
+  if (!cur || (S.prayed[dk] || {})[cur.p] || now - cur.at < 15 * 60e3) { box.innerHTML = ''; return; }
+  const later = !!a[cur.p], pn = pname(cur.p, cityDay(now));
+  box.innerHTML = `<div class="card ask ${later ? 'later' : ''}"><div class="h2">${esc(t('prayedQ', {p: pn}))}</div>
+    ${later ? `<div class="remind">${esc(t('dontForget', {p: pn}))}</div>` : ''}
     <div class="row"><button class="btn" id="askYes">${esc(t('yes'))}</button><button class="btn gh" id="askNo">${esc(t('notYet'))}</button></div></div>`;
   $('#askYes').onclick = () => { (S.prayed[dk] = S.prayed[dk] || {})[cur.p] = true; save(); renderTimes(); };
-  $('#askNo').onclick = () => { (S.asked[dk] = S.asked[dk] || {})[cur.p] = Date.now() + 20 * 60e3; save(); renderAsk(); };
+  $('#askNo').onclick = () => {
+    (S.asked[dk] = S.asked[dk] || {})[cur.p] = true; save(); renderAsk();
+    const r = $('#askPrayed .remind'); if (r) { r.classList.remove('pulse'); void r.offsetWidth; r.classList.add('pulse'); }
+  };
 }
 function pruneDays() {
   const keep = new Set([0, 1, 2].map(i => dkeyCivil(addDays(cityDay(), -i))));
@@ -231,30 +238,6 @@ dc.addEventListener('mousedown', e => { mx = e.clientX; swiped = false; });
 dc.addEventListener('mouseup', e => { if (mx == null) return; const dx = e.clientX - mx; mx = null; if (Math.abs(dx) > 45) { swiped = true; stepDaily((S.lang === 'ar' ? dx > 0 : dx < 0) ? 1 : -1); } });
 dc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') stepDaily(((e.key === 'ArrowLeft') === (S.lang === 'ar')) ? 1 : -1); });
 dc.addEventListener('click', () => { if (swiped) { swiped = false; return; } dPaused = !dPaused; renderDaily(false); });
-
-/* calendar export */
-function icsDate(d) { return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`; }
-$('#calBtn').addEventListener('click', () => {
-  const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rafiq//Prayer Times//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:' + (S.lang === 'ar' ? 'مواقيت الصلاة - رفيق' : 'Prayer times - Rafiq')];
-  const stamp = icsDate(new Date());
-  for (let i = 0; i < 30; i++) {
-    const d = addDays(cityDay(), i);
-    const pt = times(d);
-    for (const p of PR) {
-      const st = pt[p], en = new Date(st.getTime() + 15 * 60e3);
-      const title = S.lang === 'ar' ? `صلاة ${pname(p, d)}` : `${pname(p, d)} prayer`;
-      L.push('BEGIN:VEVENT', `UID:rafiq-${dkeyCivil(d)}-${p}@rafiq`, 'DTSTAMP:' + stamp, 'DTSTART:' + icsDate(st), 'DTEND:' + icsDate(en),
-        'SUMMARY:' + title, 'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
-    }
-  }
-  L.push('END:VCALENDAR');
-  const blob = new Blob([L.join('\r\n')], {type: 'text/calendar;charset=utf-8'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'rafiq-prayer-times.ics';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60e3);
-  $('#calHelp').classList.remove('hide');
-});
 
 /* ---------- location ---------- */
 const CITIES = window.RAFIQ_CITIES || [];
@@ -398,7 +381,7 @@ $('#compassBtn').addEventListener('click', async () => {
 
 /* ---------- quran ---------- */
 let SUR = null, QAR = null, QEN = null, curS = null;
-const arDigits = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const arDigits = n => dig(n);
 const normAr = s => s.replace(/[ً-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/^سوره\s*/, '').replace(/\s+/g, '');
 const normEn = s => s.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/^(surah|sura|al)/, '');
 async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -412,13 +395,36 @@ async function renderSurahList() {
   $('#slist').innerHTML = list.length ? list.map(s => `<li><button data-s="${s.n}">
     <span class="snum"><b>${esc(num(s.n))}</b></span>
     <span class="sinfo"><div class="${S.lang === 'ar' ? 'sar' : ''}">${esc(S.lang === 'ar' ? 'سورة ' + s.ar : s.tr)}</div><div class="en">${S.lang === 'en' ? esc(s.en) + ' · ' : ''}${esc(t(s.t))} · ${esc(t('verses', {n: num(s.v)}))}</div></span>
-    ${S.lang === 'en' ? `<span class="sar">${esc(s.ar)}</span>` : ''}</button></li>`).join('') : `<li class="mute" style="padding:14px">${esc(t('noResults'))}</li>`;
+    ${S.lang === 'en' ? `<span class="sar">${esc(s.ar)}</span>` : ''}</button></li>`).join('') : (q.length >= 3 ? '' : `<li class="mute" style="padding:14px">${esc(t('noResults'))}</li>`);
+  $('#slistCard').classList.toggle('hide', !list.length && q.length >= 3);
   const ls = S.lastSurah && SUR[S.lastSurah - 1];
   $('#contRead').innerHTML = ls ? `<div class="card cont"><div><div class="small mute">${esc(t('cont'))}</div><div style="font-weight:700">${esc(S.lang === 'ar' ? ls.ar : ls.tr)}</div></div><button class="btn" data-s="${ls.n}">${esc(S.lang === 'ar' ? 'افتح' : 'Open')}</button></div>` : '';
 }
-$('#qsearch').addEventListener('input', renderSurahList);
-$('#v-quran').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) openSurah(+b.dataset.s); });
-async function openSurah(n) {
+let QS = null, qTimer = null, qSeq = 0;
+const normQ = s => s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
+async function searchAyat() {
+  const seq = ++qSeq, raw = $('#qsearch').value.trim(), box = $('#ayahRes');
+  const isAr = /[\u0600-\u06FF]/.test(raw), q = isAr ? normQ(raw) : raw.toLowerCase().replace(/\s+/g, ' ');
+  if (q.replace(/\s/g, '').length < 3 || /^[0-9٠-٩]+$/.test(q)) { box.innerHTML = ''; return; }
+  box.innerHTML = `<p class="small mute">${esc(t('searching'))}</p>`;
+  try {
+    if (!QAR) QAR = await getJSON('data/quran-ar.json');
+    if (isAr && !QS) QS = await getJSON('data/quran-search.json');
+    if (!isAr && !QEN) QEN = await getJSON('data/quran-en.json');
+  } catch (e) { if (seq === qSeq) box.innerHTML = `<p class="small mute">${esc(t('loadErr'))}</p>`; return; }
+  if (seq !== qSeq) return;
+  const src = isAr ? QS : QEN, hits = [];
+  for (let s = 0; s < 114; s++) for (let a = 0; a < src[s].length; a++) if ((isAr ? src[s][a] : src[s][a].toLowerCase()).includes(q)) hits.push([s, a]);
+  const MAX = 60, shown = hits.slice(0, MAX);
+  box.innerHTML = hits.length ? `<div class="h2" style="margin-top:16px">${esc(t('ayahRes', {n: num(hits.length)}))}</div>
+    <div class="card" style="padding:4px 14px">${shown.map(([s, a]) => `<button class="ares" data-s="${s + 1}" data-a="${a + 1}">
+      <span class="ameta">${esc(S.lang === 'ar' ? 'سورة ' + SUR[s].ar : SUR[s].tr)} · ${esc(t('ayahOf', {n: num(a + 1)}))}</span>
+      <span class="atext">${esc(QAR[s][a])}</span>${!isAr ? `<span class="aen">${esc(QEN[s][a])}</span>` : ''}</button>`).join('')}</div>
+    ${hits.length > MAX ? `<p class="small mute">${esc(t('ayahMore', {n: num(MAX)}))}</p>` : ''}` : '';
+}
+$('#qsearch').addEventListener('input', () => { renderSurahList(); clearTimeout(qTimer); qTimer = setTimeout(searchAyat, 300); });
+$('#v-quran').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) openSurah(+b.dataset.s, b.dataset.a ? +b.dataset.a : 0); });
+async function openSurah(n, ayah = 0) {
   curS = n; S.lastSurah = n; save();
   $('#qList').classList.add('hide'); $('#qRead').classList.remove('hide');
   const s = SUR[n - 1];
@@ -431,7 +437,8 @@ async function openSurah(n) {
   } catch (e) { $('#rbody').innerHTML = `<p class="mute">${esc(t('loadErr'))}</p>`; return; }
   if (curS !== n) return;
   const bas = n !== 1 && n !== 9 ? `<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>` : '';
-  $('#rbody').innerHTML = bas + QAR[n - 1].map((v, i) => `<div class="ayah"><div class="a">${esc(v)} <span class="am">﴿${arDigits(i + 1)}﴾</span></div>${S.lang === 'en' && QEN ? `<div class="e">${i + 1}. ${esc(QEN[n - 1][i])}</div>` : ''}</div>`).join('');
+  $('#rbody').innerHTML = bas + QAR[n - 1].map((v, i) => `<div class="ayah" id="ay-${i + 1}"><div class="a">${esc(v)} <span class="am">﴿${arDigits(i + 1)}﴾</span></div>${S.lang === 'en' && QEN ? `<div class="e">${dig(i + 1)}. ${esc(QEN[n - 1][i])}</div>` : ''}</div>`).join('');
+  if (ayah) { const el = $('#ay-' + ayah); if (el) { el.classList.add('hl'); setTimeout(() => { const r = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top - 120); }, 50); } }
   $('#prevS').style.visibility = n > 1 ? '' : 'hidden';
   $('#nextS').style.visibility = n < 114 ? '' : 'hidden';
 }
@@ -452,9 +459,9 @@ function renderAdhkar(scrollNext) {
   const st = ((S.dk[dk] = S.dk[dk] || {})[dset] = S.dk[dk][dset] || {});
   let doneN = 0;
   $('#dklist').innerHTML = list.map(z => {
-    const left = st[z.id] ?? z.c, done = left <= 0; if (done) doneN++;
+    const left = Math.min(st[z.id] ?? z.c, z.c), done = left <= 0; if (done) doneN++;
     const fad = S.lang === 'ar' ? z.fa : z.fe;
-    return `<div class="card dk ${done ? 'done' : ''}" id="dk-${z.id}" role="button" tabindex="0"><div class="tx">${esc(z.t)}</div>
+    return `<div class="card dk ${done ? 'done' : ''}" id="dk-${z.id}" role="button" tabindex="0"><div class="tx">${esc(dig(z.t))}</div>
       ${fad ? `<div class="fd">${esc(fad)}</div>` : ''}
       <div class="ft"><span class="src">${esc(S.lang === 'ar' ? z.sa : z.se)}${z.c > 1 ? ' · ' + esc(S.lang === 'ar' ? `العدد: ${num(z.c)}` : `${z.c}×`) : ''}</span>
       <span class="cnt" aria-live="polite">${done ? esc(t('counterDone')) : esc(num(left))}</span></div></div>`;
@@ -465,7 +472,7 @@ function renderAdhkar(scrollNext) {
 }
 function updateDkProgress() {
   const list = dset === 'm' ? C.morning : C.evening, st = (S.dk[dkey()] || {})[dset] || {};
-  const doneN = list.filter(z => (st[z.id] ?? z.c) <= 0).length;
+  const doneN = list.filter(z => (Math.min(st[z.id] ?? z.c, z.c)) <= 0).length;
   $('#dprog').textContent = t('progress', {d: num(doneN), t: num(list.length)});
   $('#dbar').style.width = (doneN / list.length * 100) + '%';
 }
@@ -474,15 +481,13 @@ $('#dklist').addEventListener('click', e => {
   const sel = window.getSelection && String(window.getSelection()); if (sel) return;
   const id = card.id.slice(3), z = (dset === 'm' ? C.morning : C.evening).find(x => x.id === id);
   const dk = dkey(); S.dk[dk] = S.dk[dk] || {}; const st = (S.dk[dk][dset] = S.dk[dk][dset] || {});
-  const left = st[z.id] ?? z.c; if (left <= 0) return;
+  const left = Math.min(st[z.id] ?? z.c, z.c); if (left <= 0) return;
   st[z.id] = left - 1; save();
   const b = card.querySelector('.cnt');
   card.classList.remove('tap'); void card.offsetWidth; card.classList.add('tap');
   try { navigator.vibrate && navigator.vibrate(st[z.id] === 0 ? 40 : 10); } catch (er) {}
   if (st[z.id] === 0) {
     card.classList.add('done'); b.textContent = t('counterDone'); updateDkProgress();
-    let n = card.nextElementSibling; while (n && n.classList.contains('done')) n = n.nextElementSibling;
-    if (n) setTimeout(() => { const r = n.getBoundingClientRect(); window.scrollBy({top: r.top - 140, behavior: 'smooth'}); }, 250);
   } else b.textContent = num(st[z.id]);
 });
 $('#segM').onclick = () => { dset = 'm'; renderAdhkar(); };
@@ -492,12 +497,16 @@ $('#resetDk').onclick = () => { const dk = dkey(); if (S.dk[dk]) S.dk[dk][dset] 
 /* ---------- settings ---------- */
 function renderSettings() {
   const c = coords();
-  $('#setLoc').textContent = c.fallback ? t('makkah') : `${placeName()} · ${c.lat.toFixed(3)}, ${c.lng.toFixed(3)}`;
+  $('#setLoc').textContent = c.fallback ? t('makkah') : `${placeName()} · \u2066${dig(c.lat.toFixed(3))}, ${dig(c.lng.toFixed(3))}\u2069`;
   const am = METHODS.find(m => m[0] === autoMethod());
   $('#selMethod').innerHTML = `<option value="auto">${esc(t('auto'))} (${esc(am[S.lang === 'ar' ? 1 : 2])})</option>` + METHODS.map(m => `<option value="${m[0]}">${esc(m[S.lang === 'ar' ? 1 : 2])}</option>`).join('');
   $('#selMethod').value = S.method;
   $('#selMadhab').innerHTML = `<option value="shafi">${esc(t('shafi'))}</option><option value="hanafi">${esc(t('hanafi'))}</option>`;
   $('#selMadhab').value = S.madhab;
+  $('#selDigits').innerHTML = `<option value="arab">${esc(t('digArab'))}</option><option value="latn">${esc(t('digLatn'))}</option>`;
+  $('#selDigits').value = nu();
+  $('#selTheme').innerHTML = ['auto','light','dark'].map(v => `<option value="${v}">${esc(t({auto:'thAuto', light:'thLight', dark:'thDark'}[v]))}</option>`).join('');
+  $('#selTheme').value = S.theme;
   $('#swAlerts').classList.toggle('on', S.alerts); $('#swAlerts').setAttribute('aria-checked', S.alerts);
   $('#swSound').classList.toggle('on', S.sound); $('#swSound').setAttribute('aria-checked', S.sound);
 }
@@ -507,6 +516,15 @@ $('#setSheet').addEventListener('click', e => { if (e.target.id === 'setSheet') 
 $('#setLocBtn').onclick = openPicker;
 $('#selMethod').onchange = e => { S.method = e.target.value; save(); refreshAll(); };
 $('#selMadhab').onchange = e => { S.madhab = e.target.value; save(); refreshAll(); };
+const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+function applyTheme() { document.documentElement.dataset.mode = S.theme === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : S.theme; }
+try { mq && mq.addEventListener('change', () => { if (S.theme === 'auto') applyTheme(); }); } catch (e) {}
+$('#selTheme').onchange = e => { S.theme = e.target.value; save(); applyTheme(); };
+$('#selDigits').onchange = e => {
+  S.digits = e.target.value; save(); refreshAll(); renderQibla(); renderSettings();
+  if (curS) openSurah(curS); else if ($('#v-quran').classList.contains('on')) renderSurahList();
+  if ($('#v-adhkar').classList.contains('on')) renderAdhkar();
+};
 $('#swAlerts').onclick = () => {
   S.alerts = !S.alerts; save(); renderSettings();
   try { if (S.alerts && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
@@ -535,7 +553,7 @@ $('#langBtn').onclick = () => {
 function refreshAll() { renderHero(); renderTimes(); renderDaily(false); }
 
 /* ---------- start ---------- */
-applyLang(); setQfs(); pruneDays();
+applyTheme(); applyLang(); setQfs(); pruneDays();
 refreshAll(); renderQibla();
 if (!S.coords || S.coords.fallback) openPicker();
 let lastDay = dkey();
