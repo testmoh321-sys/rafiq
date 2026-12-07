@@ -279,7 +279,7 @@ function openPicker() {
   $('#citySearch').value = ''; $('#pickMsg').textContent = ''; renderCities();
 }
 function closePicker() { $('#pickSheet').classList.add('hide'); }
-$('#citySearch').addEventListener('input', renderCities);
+$('#citySearch').addEventListener('input', () => { renderCities(); const sc = $('#pickSheet .pickscroll'); if (sc) sc.scrollTop = 0; });
 $('#cityList').addEventListener('click', e => {
   const b = e.target.closest('[data-c]'); if (!b) return;
   const c = CITIES[+b.dataset.c];

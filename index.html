@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="رفيق">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{var m=(JSON.parse(localStorage.getItem('rafiq.v1')||'{}').theme)||'auto';document.documentElement.dataset.mode=m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m}catch(e){}</script>
@@ -305,6 +305,11 @@ select{min-height:48px;border-radius:12px;border:1px solid var(--line);backgroun
   </div>
 </div>
 <style>
+#pickSheet{align-items:flex-start}
+#pickSheet .box{border-radius:22px;margin:calc(var(--st) + 10px) 10px 0;max-height:calc(100dvh - var(--st) - 20px);height:calc(100dvh - var(--st) - 20px);display:flex;flex-direction:column;padding-bottom:16px;animation:down .25s ease}
+@keyframes down{from{transform:translateY(-20px);opacity:0}}
+#pickSheet .pickfix{flex:none}
+#pickSheet .pickscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px}
 .clist{list-style:none;margin:8px 0 0;padding:0}
 .clist button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
 .clist button.on{background:var(--soft);border-radius:10px}
@@ -317,16 +322,20 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 </style>
 <div class="sheet hide" id="pickSheet">
   <div class="box">
+    <div class="pickfix">
     <div class="pickhead"><div class="h2" style="margin:0" data-t="pickTitle"></div><button class="btn gh" id="pickClose" data-t="close" style="min-height:40px"></button></div>
     <input class="search" id="citySearch" type="search" autocomplete="off" data-tp="searchCity">
-    <button class="btn gh" id="gpsBtn" data-t="useGps" style="width:100%;margin-top:8px"></button>
-    <div class="small" id="pickMsg" style="color:var(--goldink);min-height:20px;margin-top:6px"></div>
+    <div class="small" id="pickMsg" style="color:var(--goldink);margin-top:4px"></div>
+    </div>
+    <div class="pickscroll">
     <ul class="clist" id="cityList"></ul>
+    <button class="btn gh" id="gpsBtn" data-t="useGps" style="width:100%;margin-top:12px"></button>
     <details>
       <summary data-t="manual"></summary>
       <div class="coords"><input id="inLat" inputmode="decimal" data-tp="lat"><input id="inLng" inputmode="decimal" data-tp="lng"></div>
       <button class="btn" id="saveCoords" data-t="saveCoords" style="width:100%"></button>
     </details>
+    </div>
   </div>
 </div>
 <div class="sheet hide" id="alertSheet">
