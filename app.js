@@ -26,7 +26,7 @@ const T = {
   right:'استدر يمينًا {d}°', left:'استدر يسارًا {d}°', noSensor:'البوصلة غير متاحة هنا. استخدم الدرجة أعلاه مع تطبيق البوصلة في الآيفون.',
   denied:'لم يُسمح بالوصول للبوصلة. فعّلها من إعدادات Safari ثم حاول مجددًا.', compassOn:'البوصلة تعمل',
   cont:'تابع القراءة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
-  progress:'{d} من {t}', dua:'دعاء', hadith:'حديث شريف', wisdom:'حكمة', paused:'متوقف', loadErr:'تعذّر التحميل، تأكد من الاتصال وحاول مجددًا.',
+  progress:'{d} من {t}', dua:'دعاء', hadith:'حديث شريف', wisdom:'حكمة', paused:'متوقف', swipeHint:'اسحب يمينًا أو يسارًا', loadErr:'تعذّر التحميل، تأكد من الاتصال وحاول مجددًا.',
   myLoc:'موقعي الحالي', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'إدخال الإحداثيات يدويًا', lat:'خط العرض', lng:'خط الطول', saveCoords:'حفظ الإحداثيات', badCoords:'أدخل أرقامًا صحيحة', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
  en: {appName:'Rafiq', fallbackMsg:"Couldn't get your location, so times are for Makkah for now.", useMyLoc:'Use my location',
   todayTimes:"Today's prayer times", calTitle:'Adhan alerts on a locked phone',
@@ -47,7 +47,7 @@ const T = {
   right:'Turn right {d}°', left:'Turn left {d}°', noSensor:'Compass not available here. Use the degree above with the iPhone Compass app.',
   denied:'Compass access was denied. Allow Motion & Orientation in Safari settings and try again.', compassOn:'Compass on',
   cont:'Continue reading', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
-  progress:'{d} of {t}', dua:'Supplication', hadith:'Hadith', wisdom:'Wisdom', paused:'Paused', loadErr:"Couldn't load. Check your connection and try again.",
+  progress:'{d} of {t}', dua:'Supplication', hadith:'Hadith', wisdom:'Wisdom', paused:'Paused', swipeHint:'Swipe left or right', loadErr:"Couldn't load. Check your connection and try again.",
   myLoc:'My location', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'Enter coordinates manually', lat:'Latitude', lng:'Longitude', saveCoords:'Save coordinates', badCoords:'Enter valid numbers', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
 };
 const METHODS = [
@@ -198,14 +198,39 @@ function renderDaily(fade) {
     $('#den').textContent = S.lang === 'en' ? d.en : '';
     $('#den').classList.toggle('hide', S.lang !== 'en');
     $('#dsrc').textContent = S.lang === 'ar' ? d.sa : d.se;
-    $('#dpause').textContent = dPaused ? t('paused') : '';
+    $('#dpause').textContent = dPaused ? t('paused') : t('swipeHint');
     $('#ddots').innerHTML = C.daily.map((_, i) => `<i class="${i === di ? 'on' : ''}"></i>`).join('');
     tx.style.opacity = 1; $('#den').style.opacity = .85;
   };
   if (fade) { tx.style.opacity = 0; $('#den').style.opacity = 0; setTimeout(draw, 350); } else draw();
 }
-setInterval(() => { if (!dPaused && !document.hidden && $('#v-home').classList.contains('on')) { di = (di + 1) % C.daily.length; renderDaily(true); } }, 9000);
-$('#daily').addEventListener('click', () => { dPaused = !dPaused; renderDaily(false); });
+setInterval(() => { if (!dPaused && Date.now() > dHold && !document.hidden && $('#v-home').classList.contains('on')) { di = (di + 1) % C.daily.length; renderDaily(true); } }, 9000);
+let dHold = 0, sx = null, sy = null, swiped = false;
+function stepDaily(dir) {
+  di = (di + dir + C.daily.length) % C.daily.length; dHold = Date.now() + 20000;
+  const tx = $('#dtx'), en = $('#den'), off = (S.lang === 'ar' ? -1 : 1) * dir * 40;
+  [tx, en].forEach(el => { el.style.transition = 'none'; el.style.transform = `translateX(${off}px)`; el.style.opacity = 0; });
+  renderDaily(false);
+  requestAnimationFrame(() => requestAnimationFrame(() => [tx, en].forEach(el => { el.style.transition = 'transform .3s ease, opacity .3s ease'; el.style.transform = ''; el.style.opacity = el === en ? .85 : 1; })));
+}
+const dc = $('#daily');
+dc.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, {passive: true});
+dc.addEventListener('touchmove', e => {
+  if (sx == null) return;
+  const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    swiped = true; sx = null;
+    // RTL: finger moving right shows next; LTR: finger moving left shows next
+    const next = S.lang === 'ar' ? dx > 0 : dx < 0;
+    stepDaily(next ? 1 : -1);
+  }
+}, {passive: true});
+dc.addEventListener('touchend', () => { sx = null; });
+let mx = null;
+dc.addEventListener('mousedown', e => { mx = e.clientX; swiped = false; });
+dc.addEventListener('mouseup', e => { if (mx == null) return; const dx = e.clientX - mx; mx = null; if (Math.abs(dx) > 45) { swiped = true; stepDaily((S.lang === 'ar' ? dx > 0 : dx < 0) ? 1 : -1); } });
+dc.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') stepDaily(((e.key === 'ArrowLeft') === (S.lang === 'ar')) ? 1 : -1); });
+dc.addEventListener('click', () => { if (swiped) { swiped = false; return; } dPaused = !dPaused; renderDaily(false); });
 
 /* calendar export */
 function icsDate(d) { return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`; }
@@ -429,23 +454,36 @@ function renderAdhkar(scrollNext) {
   $('#dklist').innerHTML = list.map(z => {
     const left = st[z.id] ?? z.c, done = left <= 0; if (done) doneN++;
     const fad = S.lang === 'ar' ? z.fa : z.fe;
-    return `<div class="card dk ${done ? 'done' : ''}" id="dk-${z.id}"><div class="tx">${esc(z.t)}</div>
+    return `<div class="card dk ${done ? 'done' : ''}" id="dk-${z.id}" role="button" tabindex="0"><div class="tx">${esc(z.t)}</div>
       ${fad ? `<div class="fd">${esc(fad)}</div>` : ''}
       <div class="ft"><span class="src">${esc(S.lang === 'ar' ? z.sa : z.se)}${z.c > 1 ? ' · ' + esc(S.lang === 'ar' ? `العدد: ${num(z.c)}` : `${z.c}×`) : ''}</span>
-      <button class="cnt" data-z="${z.id}">${done ? esc(t('counterDone')) : esc(num(left))}</button></div></div>`;
+      <span class="cnt" aria-live="polite">${done ? esc(t('counterDone')) : esc(num(left))}</span></div></div>`;
   }).join('');
   $('#dprog').textContent = t('progress', {d: num(doneN), t: num(list.length)});
   $('#dbar').style.width = (doneN / list.length * 100) + '%';
-  if (scrollNext) { const n = $('#dklist .dk:not(.done)'); if (n) n.scrollIntoView({behavior: 'smooth', block: 'center'}); }
+  
+}
+function updateDkProgress() {
+  const list = dset === 'm' ? C.morning : C.evening, st = (S.dk[dkey()] || {})[dset] || {};
+  const doneN = list.filter(z => (st[z.id] ?? z.c) <= 0).length;
+  $('#dprog').textContent = t('progress', {d: num(doneN), t: num(list.length)});
+  $('#dbar').style.width = (doneN / list.length * 100) + '%';
 }
 $('#dklist').addEventListener('click', e => {
-  const b = e.target.closest('.cnt'); if (!b) return;
-  const z = (dset === 'm' ? C.morning : C.evening).find(x => x.id === b.dataset.z), st = S.dk[dkey()][dset];
+  const card = e.target.closest('.dk'); if (!card) return;
+  const sel = window.getSelection && String(window.getSelection()); if (sel) return;
+  const id = card.id.slice(3), z = (dset === 'm' ? C.morning : C.evening).find(x => x.id === id);
+  const dk = dkey(); S.dk[dk] = S.dk[dk] || {}; const st = (S.dk[dk][dset] = S.dk[dk][dset] || {});
   const left = st[z.id] ?? z.c; if (left <= 0) return;
   st[z.id] = left - 1; save();
+  const b = card.querySelector('.cnt');
+  card.classList.remove('tap'); void card.offsetWidth; card.classList.add('tap');
   try { navigator.vibrate && navigator.vibrate(st[z.id] === 0 ? 40 : 10); } catch (er) {}
-  if (st[z.id] === 0) renderAdhkar(true);
-  else { b.textContent = num(st[z.id]); }
+  if (st[z.id] === 0) {
+    card.classList.add('done'); b.textContent = t('counterDone'); updateDkProgress();
+    let n = card.nextElementSibling; while (n && n.classList.contains('done')) n = n.nextElementSibling;
+    if (n) setTimeout(() => { const r = n.getBoundingClientRect(); window.scrollBy({top: r.top - 140, behavior: 'smooth'}); }, 250);
+  } else b.textContent = num(st[z.id]);
 });
 $('#segM').onclick = () => { dset = 'm'; renderAdhkar(); };
 $('#segE').onclick = () => { dset = 'e'; renderAdhkar(); };

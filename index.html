@@ -107,7 +107,7 @@ main{max-width:640px;margin:0 auto;padding:16px}
   </div>
 
   <style>
-  .daily{background:var(--teal);color:#fff;border:0;position:relative;overflow:hidden;min-height:210px;display:flex;flex-direction:column}
+  .daily{background:var(--teal);color:#fff;border:0;position:relative;overflow:hidden;min-height:210px;display:flex;flex-direction:column;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
   .daily .k{font-size:13px;color:var(--gold);font-weight:600;display:flex;justify-content:space-between}
   .daily .tx{font-size:21px;line-height:1.9;margin:8px 0;flex:1;transition:opacity .35s}
   .daily .tx.en{font-family:Plex,sans-serif;font-size:15px;line-height:1.6;opacity:.85;flex:none;margin-top:0}
@@ -223,9 +223,11 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .dk .fd{font-size:14px;background:var(--soft);border-radius:12px;padding:8px 12px;margin-top:10px}
 .dk .ft{display:flex;align-items:center;gap:12px;margin-top:12px}
 .dk .src{flex:1;font-size:13px;color:var(--mute)}
-.cnt{min-width:96px;min-height:52px;border-radius:26px;background:var(--teal2);color:#fff;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;padding:0 16px}
+.dk{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.dk.tap{animation:tap .18s ease}@keyframes tap{50%{transform:scale(.985);background:var(--soft)}}
+.cnt{min-width:96px;min-height:52px;border-radius:26px;background:var(--teal2);color:#fff;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;padding:0 16px;display:inline-flex;align-items:center;justify-content:center}
 .dk.done .cnt{background:var(--ok)}
-.cnt:active{transform:scale(.96)}
+
 </style>
 <section class="view" id="v-adhkar">
   <div class="seg"><button id="segM" data-t="morning"></button><button id="segE" data-t="evening"></button></div>
