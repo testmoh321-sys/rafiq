@@ -84,6 +84,22 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .ask .remind{background:#fff6e2;color:#5b3d05;border-radius:12px;padding:10px 12px;margin:-2px 0 12px;font-weight:600;font-size:15px}
 [data-mode=dark] .ask .remind{background:#2a2210;color:#f3d79c}
 .remind.pulse{animation:pulse .5s ease}@keyframes pulse{40%{transform:scale(1.03)}}
+.fri{border-color:var(--gold)}
+.fq{background:var(--soft);border-radius:14px;padding:12px;margin-bottom:10px}
+.fqt{font-weight:700;margin-bottom:8px}
+.flist{margin-top:4px}
+.fi{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:start;border-bottom:1px solid var(--line)}
+.fi:last-child{border-bottom:0}
+.fi .chk{width:32px;height:32px}
+.ram{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--teal);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.ram .rl{font-weight:600;opacity:.9}
+.ram .rn{font-size:18px;font-weight:700;color:var(--gold);white-space:nowrap}
+.ram .rn b{font-size:32px;line-height:1}
+.ev{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.ev:last-of-type{border-bottom:0}
+.ev .when{color:var(--mute);white-space:nowrap;font-weight:600}
+.ev.now{background:var(--soft);border-radius:10px;padding-inline:10px}
+.ev.now .when{color:var(--ok)}
 .notice{background:#fff6e2;color:#5b3d05;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 [data-mode=dark] .notice{background:#2a2210;color:#f3d79c}
 </style>
@@ -93,6 +109,7 @@ main{max-width:640px;margin:0 auto;padding:16px}
 <section class="view on" id="v-home">
   <div id="locNotice" class="notice hide"><span data-t="pickMsg"></span><button class="btn gold" id="retryLoc" data-t="pickCity"></button></div>
   <div id="askPrayed"></div>
+  <div id="friday"></div>
   <style>
   .pl{list-style:none;margin:0;padding:0}
   .pl li{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line);border-radius:10px}
@@ -131,6 +148,7 @@ main{max-width:640px;margin:0 auto;padding:16px}
     <div class="dots" id="ddots"></div>
   </div>
 
+  <div id="seasons"></div>
 </section>
 
 <!-- QIBLA -->

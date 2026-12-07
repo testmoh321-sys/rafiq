@@ -27,7 +27,8 @@ const T = {
   denied:'لم يُسمح بالوصول للبوصلة. فعّلها من إعدادات Safari ثم حاول مجددًا.', compassOn:'البوصلة تعمل',
   cont:'تابع القراءة', bmTip:'اضغط على أي آية لحفظ موضعك.', bmSaved:'تم حفظ موضعك: {s}، آية {a}', bmRemoved:'تم إلغاء العلامة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
   progress:'{d} من {t}', dua:'دعاء', hadith:'حديث شريف', wisdom:'حكمة', paused:'متوقف', swipeHint:'اسحب يمينًا أو يسارًا', loadErr:'تعذّر التحميل، تأكد من الاتصال وحاول مجددًا.',
-  myLoc:'موقعي الحالي', digits:'الأرقام', digArab:'عربية (١٢٣)', digLatn:'إنجليزية (123)', ayahRes:'نتائج في نص الآيات ({n})', ayahMore:'أول {n} نتيجة فقط، اكتب كلمات أكثر لتضييق البحث.', surahRes:'السور', ayahOf:'آية {n}', searching:'جارٍ البحث في الآيات…', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'إدخال الإحداثيات يدويًا', lat:'خط العرض', lng:'خط الطول', saveCoords:'حفظ الإحداثيات', badCoords:'أدخل أرقامًا صحيحة', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
+  myLoc:'موقعي الحالي', friTitle:'جمعة مباركة', kahfQ:'هل قرأت سورة الكهف اليوم؟', openKahf:'افتح سورة الكهف', salQ:'هل صليت على النبي ﷺ؟', salYes:'اللهم صلِّ على محمد ﷺ', friList:'قائمة الجمعة', kahf:'قراءة سورة الكهف', salat:'الصلاة على النبي ﷺ', times:'{n} مرة', salNext:'سيعود التذكير بعد ربع ساعة',
+  seasons:'مواسم الصيام', ramadan:'رمضان', ramadanDay:'اليوم {d} من رمضان', white:'الأيام البيض ({m})', ashura:'يوم عاشوراء', tasua:'يوم تاسوعاء', arafah:'يوم عرفة', fitr:'عيد الفطر', adha:'عيد الأضحى', monthu:'صيام {d}', mon:'الاثنين', thu:'الخميس', today:'اليوم', tomorrow:'غدًا', calNote:'حسب تقويم أم القرى، وقد يختلف يومًا حسب رؤية الهلال في بلدك.', untilRam:'باقي على رمضان', dayUnit:'يوم', digits:'الأرقام', digArab:'عربية (١٢٣)', digLatn:'إنجليزية (123)', ayahRes:'نتائج في نص الآيات ({n})', ayahMore:'أول {n} نتيجة فقط، اكتب كلمات أكثر لتضييق البحث.', surahRes:'السور', ayahOf:'آية {n}', searching:'جارٍ البحث في الآيات…', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'إدخال الإحداثيات يدويًا', lat:'خط العرض', lng:'خط الطول', saveCoords:'حفظ الإحداثيات', badCoords:'أدخل أرقامًا صحيحة', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
  en: {appName:'Rafiq', fallbackMsg:"Couldn't get your location, so times are for Makkah for now.", useMyLoc:'Use my location',
   todayTimes:"Today's prayer times", calTitle:'Adhan alerts on a locked phone',
   calDesc:'Add 30 days of prayer times to your iPhone Calendar, with an alert at each prayer that reaches you even when the phone is locked. Repeat every month.',
@@ -48,7 +49,8 @@ const T = {
   denied:'Compass access was denied. Allow Motion & Orientation in Safari settings and try again.', compassOn:'Compass on',
   cont:'Continue reading', bmTip:'Tap any verse to save your place.', bmSaved:'Saved your place: {s}, verse {a}', bmRemoved:'Bookmark removed', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
   progress:'{d} of {t}', dua:'Supplication', hadith:'Hadith', wisdom:'Wisdom', paused:'Paused', swipeHint:'Swipe left or right', loadErr:"Couldn't load. Check your connection and try again.",
-  myLoc:'My location', digits:'Numbers', digArab:'Arabic (١٢٣)', digLatn:'English (123)', ayahRes:'Matches in verses ({n})', ayahMore:'Showing the first {n} only. Type more words to narrow it down.', surahRes:'Surahs', ayahOf:'verse {n}', searching:'Searching verses…', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'Enter coordinates manually', lat:'Latitude', lng:'Longitude', saveCoords:'Save coordinates', badCoords:'Enter valid numbers', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
+  myLoc:'My location', friTitle:"Jumu'ah Mubarak", kahfQ:'Did you read Surat al-Kahf today?', openKahf:'Open Surat al-Kahf', salQ:'Did you send blessings on the Prophet ﷺ?', salYes:'Allahumma salli ala Muhammad ﷺ', friList:'Friday checklist', kahf:'Read Surat al-Kahf', salat:'Blessings on the Prophet ﷺ', times:'{n}×', salNext:"I'll remind you again in 15 minutes",
+  seasons:'Fasting days', ramadan:'Ramadan', ramadanDay:'Day {d} of Ramadan', white:'White days ({m})', ashura:'Day of Ashura', tasua:"Day of Tasu'a", arafah:'Day of Arafah', fitr:'Eid al-Fitr', adha:'Eid al-Adha', monthu:'{d} fast', mon:'Monday', thu:'Thursday', today:'Today', tomorrow:'Tomorrow', calNote:'Based on the Umm al-Qura calendar; may differ by a day with local moon sighting.', untilRam:'Until Ramadan', dayUnit:'days', digits:'Numbers', digArab:'Arabic (١٢٣)', digLatn:'English (123)', ayahRes:'Matches in verses ({n})', ayahMore:'Showing the first {n} only. Type more words to narrow it down.', surahRes:'Surahs', ayahOf:'verse {n}', searching:'Searching verses…', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'Enter coordinates manually', lat:'Latitude', lng:'Longitude', saveCoords:'Save coordinates', badCoords:'Enter valid numbers', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
 };
 const METHODS = [
  ['MuslimWorldLeague','رابطة العالم الإسلامي','Muslim World League'],
@@ -64,7 +66,7 @@ const METHODS = [
 
 /* ---------- state ---------- */
 const KEY = 'rafiq.v1';
-let S = {theme:'auto', lang:'ar', coords:null, method:'auto', madhab:'shafi', alerts:true, sound:true, prayed:{}, alerted:{}, asked:{}, dk:{}, lastSurah:null, qfs:26, snooze:null};
+let S = {fri:{}, theme:'auto', lang:'ar', coords:null, method:'auto', madhab:'shafi', alerts:true, sound:true, prayed:{}, alerted:{}, asked:{}, dk:{}, lastSurah:null, qfs:26, snooze:null};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const t = (k, v = {}) => (T[S.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
@@ -168,7 +170,7 @@ function renderTimes() {
   const mm = METHODS.find(m => m[0] === methodName());
   $('#methodLine').textContent = `${t('methodIs')} ${mm ? mm[S.lang === 'ar' ? 1 : 2] : ''} · ${t(S.madhab)}`;
   $('#locNotice').classList.toggle('hide', !!(S.coords && !S.coords.fallback));
-  renderAsk();
+  renderAsk(); renderFriday(); renderSeasons();
 }
 $('#plist').addEventListener('click', e => {
   const b = e.target.closest('.chk'); if (!b) return;
@@ -192,7 +194,72 @@ function renderAsk() {
 }
 function pruneDays() {
   const keep = new Set([0, 1, 2].map(i => dkeyCivil(addDays(cityDay(), -i))));
-  for (const k of ['prayed','alerted','asked','dk']) for (const d of Object.keys(S[k])) if (!keep.has(d)) delete S[k][d];
+  for (const k of ['prayed','alerted','asked','dk','fri']) for (const d of Object.keys(S[k])) if (!keep.has(d)) delete S[k][d];
+}
+
+/* friday */
+function renderFriday() {
+  const box = $('#friday'), day = cityDay();
+  if (day.getDay() !== 5) { box.innerHTML = ''; return; }
+  const dk = dkey(), f = (S.fri[dk] = S.fri[dk] || {kahf: false, sal: 0, salAt: 0});
+  const salDue = Date.now() - (f.salAt || 0) >= 15 * 60e3;
+  let h = `<div class="card fri"><div class="h2">${esc(t('friTitle'))}</div>`;
+  if (!f.kahf) h += `<div class="fq"><div class="fqt">${esc(t('kahfQ'))}</div><div class="row"><button class="btn" id="kahfYes">${esc(t('yes').split('،')[0].split(',')[0])}</button><button class="btn gh" id="kahfOpen">${esc(t('openKahf'))}</button></div></div>`;
+  if (salDue) h += `<div class="fq"><div class="fqt">${esc(t('salQ'))}</div><div class="row"><button class="btn gold" id="salYes">${esc(t('salYes'))}</button></div></div>`;
+  h += `<div class="flist"><div class="small mute" style="font-weight:600">${esc(t('friList'))}</div>
+    <button class="fi" id="fiKahf"><span class="chk ${f.kahf ? 'on' : ''}"><span>${f.kahf ? chkSvg : ''}</span></span><span style="flex:1">${esc(t('kahf'))}</span></button>
+    <div class="fi"><span class="chk ${f.sal ? 'on' : ''}"><span>${f.sal ? chkSvg : ''}</span></span><span style="flex:1">${esc(t('salat'))}</span><span class="mute small">${f.sal ? esc(t('times', {n: num(f.sal)})) : ''}</span></div></div></div>`;
+  box.innerHTML = h;
+  const ky = $('#kahfYes'); if (ky) ky.onclick = () => { f.kahf = true; save(); renderFriday(); };
+  const ko = $('#kahfOpen'); if (ko) ko.onclick = () => { show('quran'); loadSurahs().then(() => openSurah(18)); };
+  const sy = $('#salYes'); if (sy) sy.onclick = () => { f.sal = (f.sal || 0) + 1; f.salAt = Date.now(); save(); renderFriday(); toast(t('salNext')); };
+  $('#fiKahf').onclick = () => { f.kahf = !f.kahf; save(); renderFriday(); };
+}
+
+/* seasons */
+const hijCache = {};
+function hijri(d) {
+  const k = dkeyCivil(d); if (hijCache[k]) return hijCache[k];
+  let r = null;
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {day:'numeric', month:'numeric', year:'numeric', timeZone:'UTC'}).formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12))).map(x => [x.type, x.value]));
+    r = {d: +p.day, m: +p.month};
+  } catch (e) {}
+  return hijCache[k] = r;
+}
+function hMonthName(d) { try { return new Intl.DateTimeFormat((S.lang === 'ar' ? 'ar-SA' : 'en') + '-u-ca-islamic-umalqura', {month:'long', timeZone:'UTC'}).format(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12))); } catch (e) { return ''; } }
+function inDays(n) {
+  if (n === 0) return t('today'); if (n === 1) return t('tomorrow');
+  if (S.lang !== 'ar') return `in ${n} days`;
+  if (n === 2) return 'بعد يومين';
+  return `بعد ${num(n)} ${n <= 10 ? 'أيام' : 'يومًا'}`;
+}
+function renderSeasons() {
+  const box = $('#seasons'), base = cityDay();
+  if (!hijri(base)) { box.innerHTML = ''; return; }
+  const ev = []; let ram = null, ramDay = null;
+  for (let i = 0; i < 400; i++) {
+    const d = addDays(base, i), h = hijri(d); if (!h) continue;
+    if (h.m === 9 && i === 0) ramDay = h.d;
+    if (h.m === 9 && h.d === 1 && ram == null && i > 0) ram = i;
+    if (i > 30) { if (ram != null) break; continue; }
+    if (h.m === 1 && h.d === 9) ev.push([i, t('tasua')]);
+    if (h.m === 1 && h.d === 10) ev.push([i, t('ashura')]);
+    if (h.m === 12 && h.d === 9) ev.push([i, t('arafah')]);
+    if (h.m === 10 && h.d === 1) ev.push([i, t('fitr')]);
+    if (h.m === 12 && h.d === 10) ev.push([i, t('adha')]);
+    if (h.m !== 9 && h.d >= 13 && h.d <= 15 && !(h.m === 12 && h.d === 13)) {
+      if (h.d === 13 || (h.m === 12 && h.d === 14) || i === 0) ev.push([i, t('white', {m: hMonthName(d)}) + (i === 0 && h.d > 13 ? ` · ${num(h.d)}` : '')]);
+    }
+    if (i <= 1 && h.m !== 9 && (d.getDay() === 1 || d.getDay() === 4) && i === 1) ev.push([i, t('monthu', {d: t(d.getDay() === 1 ? 'mon' : 'thu')})]);
+  }
+  ev.sort((a, b) => a[0] - b[0]);
+  const list = ev.slice(0, 5);
+  const ramHtml = ramDay ? `<div class="ram"><div class="rl">${esc(t('ramadan'))}</div><div class="rn">${esc(t('ramadanDay', {d: num(ramDay)}))}</div></div>`
+    : ram != null ? `<div class="ram"><div class="rl">${esc(t('untilRam'))}</div><div class="rn"><b>${esc(num(ram))}</b> ${esc(t('dayUnit'))}</div></div>` : '';
+  box.innerHTML = `<div class="card"><div class="h2">${esc(t('seasons'))}</div>${ramHtml}
+    ${list.map(([i, n]) => `<div class="ev ${i === 0 ? 'now' : ''}"><span>${esc(n)}</span><span class="when">${esc(inDays(i))}</span></div>`).join('')}
+    <p class="small mute" style="margin:8px 0 0">${esc(t('calNote'))}</p></div>`;
 }
 
 /* daily card */
