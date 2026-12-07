@@ -198,6 +198,16 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .ameta{font-size:13px;font-weight:600;color:var(--goldink)}
 .atext{font-family:Mushaf,serif;font-size:20px;line-height:1.9;direction:rtl;text-align:right;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .aen{font-size:14px;color:var(--mute);direction:ltr;text-align:left}
+.ayah{position:relative;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background .3s}
+.bmk{position:absolute;top:12px;right:-6px;width:22px;height:28px;color:var(--gold);display:none}
+.bmk svg,.bm svg{width:100%;height:100%}
+.ayah.mk{background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:12px}
+.ayah.mk .bmk{display:block}
+.ayah.mk .a{padding-right:20px}
+.tip{text-align:center;margin:0 0 8px}
+.bm{width:22px;height:28px;color:var(--gold);flex:none}
+#toast{position:fixed;left:50%;bottom:calc(84px + var(--sb));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 .ayah.hl{background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:12px;transition:background 2s}
 </style>
 <section class="view" id="v-quran">
@@ -330,6 +340,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
   </div>
 </div>
 
+<div id="toast" role="status"></div>
 <script src="adhan.umd.min.js"></script>
 <script src="content.js"></script>
 <script src="cities.js"></script>

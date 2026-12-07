@@ -25,7 +25,7 @@ const T = {
   qiblaFrom:'اتجاه القبلة {d}° من الشمال', dist:'المسافة إلى الكعبة: {k} كم', aligned:'أنت باتجاه القبلة ✓', calib:'دقة البوصلة ضعيفة: حرّك الجوال على شكل رقم 8 في الهواء عدة مرات، وأبعده عن المعادن وجراب المغناطيس (MagSafe).',
   right:'استدر يمينًا {d}°', left:'استدر يسارًا {d}°', noSensor:'البوصلة غير متاحة هنا. استخدم الدرجة أعلاه مع تطبيق البوصلة في الآيفون.',
   denied:'لم يُسمح بالوصول للبوصلة. فعّلها من إعدادات Safari ثم حاول مجددًا.', compassOn:'البوصلة تعمل',
-  cont:'تابع القراءة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
+  cont:'تابع القراءة', bmTip:'اضغط على أي آية لحفظ موضعك.', bmSaved:'تم حفظ موضعك: {s}، آية {a}', bmRemoved:'تم إلغاء العلامة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
   progress:'{d} من {t}', dua:'دعاء', hadith:'حديث شريف', wisdom:'حكمة', paused:'متوقف', swipeHint:'اسحب يمينًا أو يسارًا', loadErr:'تعذّر التحميل، تأكد من الاتصال وحاول مجددًا.',
   myLoc:'موقعي الحالي', digits:'الأرقام', digArab:'عربية (١٢٣)', digLatn:'إنجليزية (123)', ayahRes:'نتائج في نص الآيات ({n})', ayahMore:'أول {n} نتيجة فقط، اكتب كلمات أكثر لتضييق البحث.', surahRes:'السور', ayahOf:'آية {n}', searching:'جارٍ البحث في الآيات…', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'إدخال الإحداثيات يدويًا', lat:'خط العرض', lng:'خط الطول', saveCoords:'حفظ الإحداثيات', badCoords:'أدخل أرقامًا صحيحة', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
  en: {appName:'Rafiq', fallbackMsg:"Couldn't get your location, so times are for Makkah for now.", useMyLoc:'Use my location',
@@ -46,7 +46,7 @@ const T = {
   qiblaFrom:'Qibla is {d}° from north', dist:'Distance to the Kaaba: {k} km', aligned:'You are facing the Qibla ✓', calib:'Low compass accuracy: wave the phone in a figure 8 a few times, away from metal and magnetic (MagSafe) cases.',
   right:'Turn right {d}°', left:'Turn left {d}°', noSensor:'Compass not available here. Use the degree above with the iPhone Compass app.',
   denied:'Compass access was denied. Allow Motion & Orientation in Safari settings and try again.', compassOn:'Compass on',
-  cont:'Continue reading', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
+  cont:'Continue reading', bmTip:'Tap any verse to save your place.', bmSaved:'Saved your place: {s}, verse {a}', bmRemoved:'Bookmark removed', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
   progress:'{d} of {t}', dua:'Supplication', hadith:'Hadith', wisdom:'Wisdom', paused:'Paused', swipeHint:'Swipe left or right', loadErr:"Couldn't load. Check your connection and try again.",
   myLoc:'My location', digits:'Numbers', digArab:'Arabic (١٢٣)', digLatn:'English (123)', ayahRes:'Matches in verses ({n})', ayahMore:'Showing the first {n} only. Type more words to narrow it down.', surahRes:'Surahs', ayahOf:'verse {n}', searching:'Searching verses…', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'Enter coordinates manually', lat:'Latitude', lng:'Longitude', saveCoords:'Save coordinates', badCoords:'Enter valid numbers', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
 };
@@ -402,10 +402,16 @@ async function renderSurahList() {
     <span class="sinfo"><div class="${S.lang === 'ar' ? 'sar' : ''}">${esc(S.lang === 'ar' ? 'سورة ' + s.ar : s.tr)}</div><div class="en">${S.lang === 'en' ? esc(s.en) + ' · ' : ''}${esc(t(s.t))} · ${esc(t('verses', {n: num(s.v)}))}</div></span>
     ${S.lang === 'en' ? `<span class="sar">${esc(s.ar)}</span>` : ''}</button></li>`).join('') : (q.length >= 3 ? '' : `<li class="mute" style="padding:14px">${esc(t('noResults'))}</li>`);
   $('#slistCard').classList.toggle('hide', !list.length && q.length >= 3);
-  const ls = S.lastSurah && SUR[S.lastSurah - 1];
-  $('#contRead').innerHTML = ls ? `<div class="card cont"><div><div class="small mute">${esc(t('cont'))}</div><div style="font-weight:700">${esc(S.lang === 'ar' ? ls.ar : ls.tr)}</div></div><button class="btn" data-s="${ls.n}">${esc(S.lang === 'ar' ? 'افتح' : 'Open')}</button></div>` : '';
+  const mk = S.mark, ls = mk ? SUR[mk.s - 1] : (S.lastSurah && SUR[S.lastSurah - 1]);
+  $('#contRead').innerHTML = ls ? `<button class="card cont" data-s="${ls.n}" ${mk ? `data-a="${mk.a}"` : ''} style="width:100%;text-align:start">
+    <span class="bm">${bmSvg}</span><span style="flex:1"><span class="small mute" style="display:block">${esc(t('cont'))}</span>
+    <span style="font-weight:700">${esc(S.lang === 'ar' ? 'سورة ' + ls.ar : ls.tr)}${mk ? ' · ' + esc(t('ayahOf', {n: num(mk.a)})) : ''}</span></span>
+    <span class="btn">${esc(S.lang === 'ar' ? 'افتح' : 'Open')}</span></button>` : '';
 }
 let QS = null, qTimer = null, qSeq = 0;
+const bmSvg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>';
+let toastT = null;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); }
 const normQ = s => s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
 async function searchAyat() {
   const seq = ++qSeq, raw = $('#qsearch').value.trim(), box = $('#ayahRes');
@@ -442,12 +448,21 @@ async function openSurah(n, ayah = 0) {
   } catch (e) { $('#rbody').innerHTML = `<p class="mute">${esc(t('loadErr'))}</p>`; return; }
   if (curS !== n) return;
   const bas = n !== 1 && n !== 9 ? `<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>` : '';
-  $('#rbody').innerHTML = bas + QAR[n - 1].map((v, i) => `<div class="ayah" id="ay-${i + 1}"><div class="a">${esc(v)} <span class="am">﴿${arDigits(i + 1)}﴾</span></div>${S.lang === 'en' && QEN ? `<div class="e">${dig(i + 1)}. ${esc(QEN[n - 1][i])}</div>` : ''}</div>`).join('');
+  $('#rbody').innerHTML = `<p class="small mute tip">${esc(t('bmTip'))}</p>` + bas + QAR[n - 1].map((v, i) => `<div class="ayah ${S.mark && S.mark.s === n && S.mark.a === i + 1 ? 'mk' : ''}" id="ay-${i + 1}" data-ay="${i + 1}"><span class="bmk">${bmSvg}</span><div class="a">${esc(v)} <span class="am">﴿${arDigits(i + 1)}﴾</span></div>${S.lang === 'en' && QEN ? `<div class="e">${dig(i + 1)}. ${esc(QEN[n - 1][i])}</div>` : ''}</div>`).join('');
   if (ayah) { const el = $('#ay-' + ayah); if (el) { el.classList.add('hl'); setTimeout(() => { const r = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top - 120); }, 50); } }
   $('#prevS').style.visibility = n > 1 ? '' : 'hidden';
   $('#nextS').style.visibility = n < 114 ? '' : 'hidden';
 }
 function setQfs() { document.documentElement.style.setProperty('--qfs', S.qfs + 'px'); }
+$('#rbody').addEventListener('click', e => {
+  const el = e.target.closest('.ayah'); if (!el || !curS) return;
+  if (String(window.getSelection && window.getSelection())) return;
+  const a = +el.dataset.ay;
+  document.querySelectorAll('#rbody .ayah.mk').forEach(x => x.classList.remove('mk'));
+  if (S.mark && S.mark.s === curS && S.mark.a === a) { S.mark = null; save(); toast(t('bmRemoved')); return; }
+  S.mark = {s: curS, a}; save(); el.classList.add('mk');
+  toast(t('bmSaved', {s: S.lang === 'ar' ? 'سورة ' + SUR[curS - 1].ar : SUR[curS - 1].tr, a: num(a)}));
+});
 $('#fsPlus').onclick = () => { S.qfs = Math.min(40, S.qfs + 2); setQfs(); save(); };
 $('#fsMinus').onclick = () => { S.qfs = Math.max(18, S.qfs - 2); setQfs(); save(); };
 $('#backBtn').onclick = () => { curS = null; $('#qRead').classList.add('hide'); $('#qList').classList.remove('hide'); renderSurahList(); };
