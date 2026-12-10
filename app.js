@@ -25,7 +25,7 @@ const T = {
   qiblaFrom:'اتجاه القبلة {d}° من الشمال', dist:'المسافة إلى الكعبة: {k} كم', aligned:'أنت باتجاه القبلة ✓', calib:'دقة البوصلة ضعيفة: حرّك الجوال على شكل رقم 8 في الهواء عدة مرات، وأبعده عن المعادن وجراب المغناطيس (MagSafe).',
   right:'استدر يمينًا {d}°', left:'استدر يسارًا {d}°', noSensor:'البوصلة غير متاحة هنا. استخدم الدرجة أعلاه مع تطبيق البوصلة في الآيفون.',
   denied:'لم يُسمح بالوصول للبوصلة. فعّلها من إعدادات Safari ثم حاول مجددًا.', compassOn:'البوصلة تعمل',
-  cont:'تابع القراءة', bmTip:'اضغط على أي آية لحفظ موضعك.', bmSaved:'تم حفظ موضعك: {s}، آية {a}', bmRemoved:'تم إلغاء العلامة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
+  cont:'تابع القراءة', modeAyah:'آية بآية', modePage:'صفحات', tafsirBtn:'التفسير', tfTip:'وضع التفسير مفعّل: اضغط على أي كلمة لتظهر معناها وتفسير الآية. الكلمات المنقّطة لها معنى.', tfOnMsg:'تم تفعيل وضع التفسير', tfOffMsg:'تم إيقاف وضع التفسير', wordMeaning:'معنى الكلمة', wordsMeanings:'معاني كلمات الآية', tafsirName:'التفسير الميسر', tfSource:'المصدر: التفسير الميسر، والميسر في غريب القرآن (مجمع الملك فهد لطباعة المصحف الشريف).', aboutSurah:'عن السورة', juz:'الجزء {n}', prevP:'الصفحة السابقة', nextP:'الصفحة التالية', bmTip:'اضغط على أي آية لحفظ موضعك.', bmSaved:'تم حفظ موضعك: {s}، آية {a}', bmRemoved:'تم إلغاء العلامة', verses:'آياتها {n}', mk:'مكية', md:'مدنية', prevS:'السورة السابقة', nextS:'السورة التالية', loading:'جارٍ التحميل…',
   progress:'{d} من {t}', dua:'دعاء', hadith:'حديث شريف', wisdom:'حكمة', paused:'متوقف', swipeHint:'اسحب يمينًا أو يسارًا', loadErr:'تعذّر التحميل، تأكد من الاتصال وحاول مجددًا.',
   myLoc:'موقعي الحالي', friTitle:'جمعة مباركة', kahfQ:'هل قرأت سورة الكهف اليوم؟', openKahf:'افتح سورة الكهف', salQ:'هل صليت على النبي ﷺ؟', salYes:'اللهم صلِّ على محمد ﷺ', friList:'قائمة الجمعة', kahf:'قراءة سورة الكهف', salat:'الصلاة على النبي ﷺ', times:'{n} مرة', salNext:'سيعود التذكير بعد ربع ساعة',
   seasons:'مواسم الصيام', ramadan:'رمضان', ramadanDay:'اليوم {d} من رمضان', white:'الأيام البيض ({m})', ashura:'يوم عاشوراء', tasua:'يوم تاسوعاء', arafah:'يوم عرفة', fitr:'عيد الفطر', adha:'عيد الأضحى', monthu:'صيام {d}', mon:'الاثنين', thu:'الخميس', today:'اليوم', tomorrow:'غدًا', calNote:'حسب تقويم أم القرى، وقد يختلف يومًا حسب رؤية الهلال في بلدك.', untilRam:'باقي على رمضان', dayUnit:'يوم', digits:'الأرقام', digArab:'عربية (١٢٣)', digLatn:'إنجليزية (123)', ayahRes:'نتائج في نص الآيات ({n})', ayahMore:'أول {n} نتيجة فقط، اكتب كلمات أكثر لتضييق البحث.', surahRes:'السور', ayahOf:'آية {n}', searching:'جارٍ البحث في الآيات…', makkah:'مكة المكرمة', pickCity:'اختر مدينتك', pickTitle:'اختر المدينة', searchCity:'ابحث عن مدينة أو دولة…', useGps:'استخدم موقعي الحالي (GPS)', manual:'مدينتك مش موجودة؟ اضغط هنا', saveCoords:'حفظ الموقع', badCoords:'ما قدرت أقرأ الإحداثيات. الصقها متل المثال: \u206621.422487, 39.826206\u2069', g1:'افتح تطبيق خرائط جوجل (Google Maps) وحدّد مكانك.', g2:'اضغط مطوّلًا على مكانك على الخريطة، فيظهر دبوس أحمر.', g3:'بتطلع الإحداثيات (رقمين) فوق بخانة البحث أو تحت بالبطاقة. اضغط عليها مطوّلًا وانسخها. وعالكمبيوتر: كليك يمين على المكان، ثم اضغط على الأرقام لتنسخها.', g4:'ارجع هون، والصقها بالخانة تحت، واضغط «حفظ الموقع».', gEx:'مثال: \u206621.422487, 39.826206\u2069', paste:'لصق', pasteHint:'اضغط مطوّلًا على الخانة واختر «لصق».', placeName:'اسم المكان (اختياري)، مثلًا: بيتي', coordOk:'✓ تمام: {c} · التوقيت: {z}', pickMsg:'اختر مدينتك لتظهر مواقيت الصلاة الصحيحة. المواقيت الآن حسب مكة المكرمة.', gpsFail:'تعذّر تحديد الموقع، اختر مدينتك من القائمة.', customLoc:'موقع مخصص', locating:'جارٍ تحديد الموقع…', counterDone:'تم ✓', noResults:'لا توجد نتائج'},
@@ -47,7 +47,7 @@ const T = {
   qiblaFrom:'Qibla is {d}° from north', dist:'Distance to the Kaaba: {k} km', aligned:'You are facing the Qibla ✓', calib:'Low compass accuracy: wave the phone in a figure 8 a few times, away from metal and magnetic (MagSafe) cases.',
   right:'Turn right {d}°', left:'Turn left {d}°', noSensor:'Compass not available here. Use the degree above with the iPhone Compass app.',
   denied:'Compass access was denied. Allow Motion & Orientation in Safari settings and try again.', compassOn:'Compass on',
-  cont:'Continue reading', bmTip:'Tap any verse to save your place.', bmSaved:'Saved your place: {s}, verse {a}', bmRemoved:'Bookmark removed', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
+  cont:'Continue reading', modeAyah:'Verse by verse', modePage:'Pages', tafsirBtn:'Tafsir', tfTip:'Tafsir mode is on: tap any word to see its meaning and the verse tafsir (Arabic). Dotted words have a meaning.', tfOnMsg:'Tafsir mode on', tfOffMsg:'Tafsir mode off', wordMeaning:'Word meaning', wordsMeanings:'Word meanings in this verse', tafsirName:'Al-Tafsir al-Muyassar', tfSource:'Source: Al-Tafsir al-Muyassar and Al-Muyassar fi Gharib al-Quran (King Fahd Complex).', aboutSurah:'About the surah', juz:'Juz {n}', prevP:'Previous page', nextP:'Next page', bmTip:'Tap any verse to save your place.', bmSaved:'Saved your place: {s}, verse {a}', bmRemoved:'Bookmark removed', verses:'{n} verses', mk:'Meccan', md:'Medinan', prevS:'Previous surah', nextS:'Next surah', loading:'Loading…',
   progress:'{d} of {t}', dua:'Supplication', hadith:'Hadith', wisdom:'Wisdom', paused:'Paused', swipeHint:'Swipe left or right', loadErr:"Couldn't load. Check your connection and try again.",
   myLoc:'My location', friTitle:"Jumu'ah Mubarak", kahfQ:'Did you read Surat al-Kahf today?', openKahf:'Open Surat al-Kahf', salQ:'Did you send blessings on the Prophet ﷺ?', salYes:'Allahumma salli ala Muhammad ﷺ', friList:'Friday checklist', kahf:'Read Surat al-Kahf', salat:'Blessings on the Prophet ﷺ', times:'{n}×', salNext:"I'll remind you again in 15 minutes",
   seasons:'Fasting days', ramadan:'Ramadan', ramadanDay:'Day {d} of Ramadan', white:'White days ({m})', ashura:'Day of Ashura', tasua:"Day of Tasu'a", arafah:'Day of Arafah', fitr:'Eid al-Fitr', adha:'Eid al-Adha', monthu:'{d} fast', mon:'Monday', thu:'Thursday', today:'Today', tomorrow:'Tomorrow', calNote:'Based on the Umm al-Qura calendar; may differ by a day with local moon sighting.', untilRam:'Until Ramadan', dayUnit:'days', digits:'Numbers', digArab:'Arabic (١٢٣)', digLatn:'English (123)', ayahRes:'Matches in verses ({n})', ayahMore:'Showing the first {n} only. Type more words to narrow it down.', surahRes:'Surahs', ayahOf:'verse {n}', searching:'Searching verses…', makkah:'Makkah', pickCity:'Choose your city', pickTitle:'Choose a city', searchCity:'Search city or country…', useGps:'Use my current location (GPS)', manual:'City not listed? Tap here', saveCoords:'Save location', badCoords:"Couldn't read the coordinates. Paste them like the example: 21.422487, 39.826206", g1:'Open Google Maps.', g2:'Press and hold on your location until a red pin appears.', g3:'The coordinates (two numbers) show in the search bar at the top or in the card at the bottom. Press and hold to copy them. On a computer: right-click the place, then click the numbers to copy.', g4:'Come back here, paste them below, and tap “Save location”.', gEx:'Example: 21.422487, 39.826206', paste:'Paste', pasteHint:'Press and hold the box and choose “Paste”.', placeName:'Place name (optional), e.g. Home', coordOk:'✓ Got it: {c} · Time zone: {z}', pickMsg:'Choose your city to see the correct prayer times. Times are for Makkah for now.', gpsFail:"Couldn't get your location. Choose your city from the list.", customLoc:'Custom location', locating:'Locating…', counterDone:'Done ✓', noResults:'No results'}
@@ -66,7 +66,7 @@ const METHODS = [
 
 /* ---------- state ---------- */
 const KEY = 'rafiq.v1';
-let S = {madhab:'auto', fri:{}, theme:'auto', lang:'ar', coords:null, method:'auto', alerts:true, sound:true, prayed:{}, alerted:{}, asked:{}, dk:{}, lastSurah:null, qfs:26, snooze:null};
+let S = {qmode:'ayah', tafsir:false, madhab:'auto', fri:{}, theme:'auto', lang:'ar', coords:null, method:'auto', alerts:true, sound:true, prayed:{}, alerted:{}, asked:{}, dk:{}, lastSurah:null, qfs:26, snooze:null};
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 if (!S.madhabV2) { if (S.madhab === 'shafi') S.madhab = 'auto'; S.madhabV2 = true; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -551,40 +551,147 @@ async function searchAyat() {
     ${hits.length > MAX ? `<p class="small mute">${esc(t('ayahMore', {n: num(MAX)}))}</p>` : ''}` : '';
 }
 $('#qsearch').addEventListener('input', () => { renderSurahList(); clearTimeout(qTimer); qTimer = setTimeout(searchAyat, 300); });
-$('#v-quran').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) openSurah(+b.dataset.s, b.dataset.a ? +b.dataset.a : 0); });
+$('#v-quran').addEventListener('click', e => { if (e.target.closest('#qRead')) return; const b = e.target.closest('[data-s]'); if (b) openSurah(+b.dataset.s, b.dataset.a ? +b.dataset.a : 0); });
+/* reader: ayah mode + page mode + tafsir */
+let PAGES = null, curP = null; const TF = {};
+const TCH = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+async function getTafsir(n) { if (!TF[n]) { const d = await getJSON(`data/tafsir/t${TCH[n - 1]}.json`); for (const k in d) TF[k] = d[k]; } return TF[n]; }
+function pageOf(s, a) {
+  let lo = 0, hi = PAGES.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1, p = PAGES[m]; if (p[0] < s || (p[0] === s && p[1] <= a)) lo = m; else hi = m - 1; }
+  return lo + 1;
+}
+function pageAyahs(p) {
+  const out = [], st = PAGES[p - 1], en = PAGES[p] || [115, 1];
+  let s = st[0], a = st[1];
+  while (s < en[0] || (s === en[0] && a < en[1])) { out.push([s, a]); a++; if (a > QAR[s - 1].length) { s++; a = 1; if (s > 114) break; } }
+  return out;
+}
+const tfOn = () => !!S.tafsir;
+function wordsHtml(s, a) {
+  const v = QAR[s - 1][a - 1];
+  if (!tfOn()) return esc(v);
+  const g = TF[s] ? TF[s].g[a - 1] : [], mk = new Set();
+  g.forEach(x => { if (x[2] >= 0) for (let k = 0; k < Math.max(1, x[3]); k++) mk.add(x[2] + k); });
+  return v.trim().split(/\s+/).map((w, i) => `<span class="w${mk.has(i) ? ' g' : ''}" data-wi="${i}">${esc(w)}</span>`).join(' ');
+}
+const bsmHtml = `<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`;
+function readerTools() {
+  $('#mAyah').classList.toggle('on', S.qmode !== 'page'); $('#mPage').classList.toggle('on', S.qmode === 'page');
+  $('#tfBtn').classList.toggle('on', tfOn()); $('#tfBtn').setAttribute('aria-pressed', tfOn());
+  $('#rtip').textContent = tfOn() ? t('tfTip') : t('bmTip');
+  closeTf();
+}
+async function loadReaderData(surahs) {
+  if (!QAR) QAR = await getJSON('data/quran-ar.json');
+  if (!PAGES) PAGES = await getJSON('data/pages.json');
+  if (S.lang === 'en' && S.qmode !== 'page' && !QEN) QEN = await getJSON('data/quran-en.json');
+  if (tfOn()) await Promise.all((surahs || []).map(n => getTafsir(n).catch(() => null)));
+}
 async function openSurah(n, ayah = 0) {
-  curS = n; S.lastSurah = n; save();
-  $('#qList').classList.add('hide'); $('#qRead').classList.remove('hide');
+  if (!QAR || !PAGES) { try { await loadReaderData([]); } catch (e) {} }
+  if (S.qmode === 'page' && PAGES) return openPage(pageOf(n, ayah || 1), ayah ? [n, ayah] : null);
+  curS = n; curP = null; S.lastSurah = n; save();
+  $('#qList').classList.add('hide'); $('#qRead').classList.remove('hide'); readerTools();
   const s = SUR[n - 1];
   $('#rtitle').textContent = S.lang === 'ar' ? `سورة ${s.ar}` : `${s.n}. ${s.tr}`;
   $('#rbody').innerHTML = `<p class="mute">${esc(t('loading'))}</p>`;
   window.scrollTo(0, 0);
-  try {
-    if (!QAR) QAR = await getJSON('data/quran-ar.json');
-    if (S.lang === 'en' && !QEN) QEN = await getJSON('data/quran-en.json');
-  } catch (e) { $('#rbody').innerHTML = `<p class="mute">${esc(t('loadErr'))}</p>`; return; }
-  if (curS !== n) return;
-  const bas = n !== 1 && n !== 9 ? `<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>` : '';
-  $('#rbody').innerHTML = `<p class="small mute tip">${esc(t('bmTip'))}</p>` + bas + QAR[n - 1].map((v, i) => `<div class="ayah ${S.mark && S.mark.s === n && S.mark.a === i + 1 ? 'mk' : ''}" id="ay-${i + 1}" data-ay="${i + 1}"><span class="bmk">${bmSvg}</span><div class="a">${esc(v)} <span class="am">﴿${arDigits(i + 1)}﴾</span></div>${S.lang === 'en' && QEN ? `<div class="e">${dig(i + 1)}. ${esc(QEN[n - 1][i])}</div>` : ''}</div>`).join('');
-  if (ayah) { const el = $('#ay-' + ayah); if (el) { el.classList.add('hl'); setTimeout(() => { const r = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top - 120); }, 50); } }
+  try { await loadReaderData([n]); } catch (e) { $('#rbody').innerHTML = `<p class="mute">${esc(t('loadErr'))}</p>`; return; }
+  if (curS !== n || S.qmode === 'page') return;
+  const intro = tfOn() && TF[n] && TF[n].i ? `<details class="sintro"><summary>${esc(t('aboutSurah'))}</summary><div>${esc(TF[n].i)}</div></details>` : '';
+  $('#rbody').innerHTML = intro + (n !== 1 && n !== 9 ? bsmHtml : '') + QAR[n - 1].map((v, i) => `<div class="ayah ${S.mark && S.mark.s === n && S.mark.a === i + 1 ? 'mk' : ''}" id="ay-${i + 1}" data-su="${n}" data-ay="${i + 1}"><span class="bmk">${bmSvg}</span><div class="a">${wordsHtml(n, i + 1)} <span class="am">﴿${arDigits(i + 1)}﴾</span></div>${S.lang === 'en' && QEN ? `<div class="e">${dig(i + 1)}. ${esc(QEN[n - 1][i])}</div>` : ''}</div>`).join('');
+  if (ayah) { const el = $('#ay-' + ayah); if (el) { el.classList.add('hl'); setTimeout(() => { const r = el.getBoundingClientRect(); window.scrollTo(0, window.scrollY + r.top - 160); }, 50); } }
+  $('#prevS').textContent = t('prevS'); $('#nextS').textContent = t('nextS');
   $('#prevS').style.visibility = n > 1 ? '' : 'hidden';
   $('#nextS').style.visibility = n < 114 ? '' : 'hidden';
 }
+async function openPage(p, hl) {
+  p = Math.max(1, Math.min(604, p)); curP = p;
+  $('#qList').classList.add('hide'); $('#qRead').classList.remove('hide'); readerTools();
+  try { await loadReaderData([]); } catch (e) { $('#rbody').innerHTML = `<p class="mute">${esc(t('loadErr'))}</p>`; return; }
+  const list = pageAyahs(p), surahs = [...new Set(list.map(x => x[0]))];
+  try { await loadReaderData(surahs); } catch (e) {}
+  if (curP !== p) return;
+  curS = list[0][0]; S.lastSurah = curS; S.lastPage = p; save();
+  const s0 = SUR[curS - 1], juz = PAGES[p - 1][2];
+  $('#rtitle').textContent = S.lang === 'ar' ? `سورة ${s0.ar}` : `${s0.n}. ${s0.tr}`;
+  let h = `<div class="phead"><span>${esc(surahs.map(n => S.lang === 'ar' ? 'سورة ' + SUR[n - 1].ar : SUR[n - 1].tr).join(' · '))}</span><span>${esc(t('juz', {n: num(juz)}))}</span></div><div class="page">`;
+  for (const [s, a] of list) {
+    if (a === 1) h += `<div class="sban">${esc('سورة ' + SUR[s - 1].ar)}</div>` + (s !== 1 && s !== 9 ? bsmHtml : '');
+    const mk = S.mark && S.mark.s === s && S.mark.a === a;
+    h += `<span class="pa${mk ? ' mk' : ''}" id="pa-${s}-${a}" data-su="${s}" data-ay="${a}">${wordsHtml(s, a)} <span class="am">﴿${arDigits(a)}﴾</span></span> `;
+  }
+  h += `</div><div class="pnum">${esc(num(p))}</div>`;
+  $('#rbody').innerHTML = h;
+  $('#prevS').textContent = t('prevP'); $('#nextS').textContent = t('nextP');
+  $('#prevS').style.visibility = p > 1 ? '' : 'hidden'; $('#nextS').style.visibility = p < 604 ? '' : 'hidden';
+  if (hl) { const el = $(`#pa-${hl[0]}-${hl[1]}`); if (el) { el.classList.add('hl'); setTimeout(() => { const r = el.getBoundingClientRect(); window.scrollTo(0, Math.max(0, window.scrollY + r.top - 200)); }, 50); } }
+  else window.scrollTo(0, 0);
+}
+function rerenderReader() { if (curP && S.qmode === 'page') openPage(curP); else if (curS) openSurah(curS); }
+function closeTf() { const x = $('#rbody .tf'); if (x) x.remove(); $('#tfSheet').classList.add('hide'); document.querySelectorAll('#rbody .sel,#rbody .wsel').forEach(e => e.classList.remove('sel', 'wsel')); }
+function tafsirHtml(s, a, wi) {
+  const d = TF[s]; if (!d) return `<p class="mute">${esc(t('loadErr'))}</p>`;
+  const g = d.g[a - 1] || [];
+  const hit = wi == null ? [] : g.filter(x => x[2] >= 0 && wi >= x[2] && wi < x[2] + Math.max(1, x[3]));
+  const rest = g.filter(x => !hit.includes(x));
+  const ent = x => `<div class="wm"><span class="ph">﴿${esc(x[0])}﴾</span> ${esc(x[1])}</div>`;
+  return `<div class="tfh"><b>${esc((S.lang === 'ar' ? 'سورة ' + SUR[s - 1].ar : SUR[s - 1].tr) + ' · ' + t('ayahOf', {n: num(a)}))}</b><button class="tfx" aria-label="close">✕</button></div>
+    ${hit.length ? `<h4>${esc(t('wordMeaning'))}</h4>${hit.map(ent).join('')}` : ''}
+    ${rest.length ? `<details ${hit.length ? '' : 'open'}><summary>${esc(t('wordsMeanings'))} (${esc(num(rest.length))})</summary>${rest.map(ent).join('')}</details>` : ''}
+    <h4>${esc(t('tafsirName'))}</h4><div class="tft">${esc(d.t[a - 1] || '')}</div>
+    <div class="small mute" style="margin-top:8px">${esc(t('tfSource'))}</div>`;
+}
+function showTafsir(el, s, a, wi) {
+  closeTf();
+  el.classList.add('sel');
+  if (wi != null) { const w = el.querySelector(`.w[data-wi="${wi}"]`); if (w) w.classList.add('wsel'); }
+  const html = tafsirHtml(s, a, wi);
+  if (S.qmode === 'page') {
+    const sh = $('#tfSheet'); sh.innerHTML = html; sh.classList.remove('hide'); sh.scrollTop = 0;
+    const r = el.getBoundingClientRect(), limit = sh.getBoundingClientRect().top - 20;
+    if (r.top > limit - 60 || r.top < 80) window.scrollTo({top: Math.max(0, window.scrollY + r.top - 140), behavior: 'smooth'});
+  } else {
+    const box = document.createElement('div'); box.className = 'tf'; box.innerHTML = html; el.after(box);
+    const r = box.getBoundingClientRect(); if (r.bottom > window.innerHeight - 80) window.scrollBy({top: Math.min(r.bottom - window.innerHeight + 100, r.top - 120), behavior: 'smooth'});
+  }
+}
 function setQfs() { document.documentElement.style.setProperty('--qfs', S.qfs + 'px'); }
 $('#rbody').addEventListener('click', e => {
-  const el = e.target.closest('.ayah'); if (!el || !curS) return;
+  if (e.target.closest('.tfx')) { closeTf(); return; }
+  if (e.target.closest('.tf')) return;
+  if (swipedR) { swipedR = false; return; }
+  const el = e.target.closest('.ayah,.pa'); if (!el || !curS) return;
   if (String(window.getSelection && window.getSelection())) return;
-  const a = +el.dataset.ay;
-  document.querySelectorAll('#rbody .ayah.mk').forEach(x => x.classList.remove('mk'));
-  if (S.mark && S.mark.s === curS && S.mark.a === a) { S.mark = null; save(); toast(t('bmRemoved')); return; }
-  S.mark = {s: curS, a}; save(); el.classList.add('mk');
-  toast(t('bmSaved', {s: S.lang === 'ar' ? 'سورة ' + SUR[curS - 1].ar : SUR[curS - 1].tr, a: num(a)}));
+  const s = +el.dataset.su, a = +el.dataset.ay;
+  if (tfOn()) {
+    const w = e.target.closest('.w');
+    if (el.classList.contains('sel') && !w && (S.qmode === 'page' ? !$('#tfSheet').classList.contains('hide') : $('#rbody .tf'))) { closeTf(); return; }
+    showTafsir(el, s, a, w ? +w.dataset.wi : null); return;
+  }
+  document.querySelectorAll('#rbody .mk').forEach(x => x.classList.remove('mk'));
+  if (S.mark && S.mark.s === s && S.mark.a === a) { S.mark = null; save(); toast(t('bmRemoved')); return; }
+  S.mark = {s, a}; save(); el.classList.add('mk');
+  toast(t('bmSaved', {s: S.lang === 'ar' ? 'سورة ' + SUR[s - 1].ar : SUR[s - 1].tr, a: num(a)}));
 });
+$('#tfSheet').addEventListener('click', e => { if (e.target.closest('.tfx')) closeTf(); });
+let rsx = null, rsy = null, swipedR = false;
+$('#rbody').addEventListener('touchstart', e => { rsx = e.touches[0].clientX; rsy = e.touches[0].clientY; swipedR = false; }, {passive: true});
+$('#rbody').addEventListener('touchmove', e => {
+  if (rsx == null || S.qmode !== 'page') return;
+  const dx = e.touches[0].clientX - rsx, dy = e.touches[0].clientY - rsy;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { swipedR = true; rsx = null; openPage(curP + (dx > 0 ? 1 : -1)); }
+}, {passive: true});
+$('#rbody').addEventListener('touchend', () => { rsx = null; });
+$('#mAyah').onclick = () => { if (S.qmode !== 'page') return; const at = curP ? pageAyahs(curP)[0] : [curS, 1]; S.qmode = 'ayah'; save(); openSurah(at[0], at[1] > 1 ? at[1] : 0); };
+$('#mPage').onclick = () => { if (S.qmode === 'page') return; S.qmode = 'page'; save(); openSurah(curS || 1, 0); };
+$('#tfBtn').onclick = () => { S.tafsir = !S.tafsir; save(); toast(t(S.tafsir ? 'tfOnMsg' : 'tfOffMsg')); rerenderReader(); };
 $('#fsPlus').onclick = () => { S.qfs = Math.min(40, S.qfs + 2); setQfs(); save(); };
 $('#fsMinus').onclick = () => { S.qfs = Math.max(18, S.qfs - 2); setQfs(); save(); };
-$('#backBtn').onclick = () => { curS = null; $('#qRead').classList.add('hide'); $('#qList').classList.remove('hide'); renderSurahList(); };
-$('#prevS').onclick = () => curS > 1 && openSurah(curS - 1);
-$('#nextS').onclick = () => curS < 114 && openSurah(curS + 1);
+$('#backBtn').onclick = () => { closeTf(); curS = null; curP = null; $('#qRead').classList.add('hide'); $('#qList').classList.remove('hide'); renderSurahList(); };
+$('#prevS').onclick = () => { if (S.qmode === 'page') openPage(curP - 1); else if (curS > 1) openSurah(curS - 1); };
+$('#nextS').onclick = () => { if (S.qmode === 'page') openPage(curP + 1); else if (curS < 114) openSurah(curS + 1); };
 
 /* ---------- adhkar ---------- */
 let dset = null;
@@ -660,7 +767,7 @@ try { mq && mq.addEventListener('change', () => { if (S.theme === 'auto') applyT
 $('#selTheme').onchange = e => { S.theme = e.target.value; save(); applyTheme(); };
 $('#selDigits').onchange = e => {
   S.digits = e.target.value; save(); refreshAll(); renderQibla(); renderSettings();
-  if (curS) openSurah(curS); else if ($('#v-quran').classList.contains('on')) renderSurahList();
+  if (curS) rerenderReader(); else if ($('#v-quran').classList.contains('on')) renderSurahList();
   if ($('#v-adhkar').classList.contains('on')) renderAdhkar();
 };
 $('#swAlerts').onclick = () => {
@@ -683,7 +790,7 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
 $('#langBtn').onclick = () => {
   S.lang = S.lang === 'ar' ? 'en' : 'ar'; save(); applyLang(); refreshAll();
   if (S.coords && S.coords.gps && S.coords.nameLang !== S.lang) reverseName();
-  if (curS) openSurah(curS); else if ($('#v-quran').classList.contains('on')) renderSurahList();
+  if (curS) rerenderReader(); else if ($('#v-quran').classList.contains('on')) renderSurahList();
   if ($('#v-adhkar').classList.contains('on')) renderAdhkar();
   renderQibla(); renderSettings();
   if (!$('#pickSheet').classList.contains('hide')) renderCities();

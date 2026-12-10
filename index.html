@@ -223,6 +223,34 @@ main{max-width:640px;margin:0 auto;padding:16px}
 .ayah.mk .bmk{display:block}
 .ayah.mk .a{padding-right:20px}
 .tip{text-align:center;margin:0 0 8px}
+.rtools{display:flex;gap:8px;align-items:center;margin:2px 0 8px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:3px;flex:1}
+.seg2 button{min-height:40px;border-radius:9px;font-weight:600;font-size:14px}
+.seg2 button.on{background:var(--card);box-shadow:var(--shadow)}
+.tfbtn{min-height:46px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;flex:none}
+.tfbtn svg{width:18px;height:18px}
+.tfbtn.on{background:var(--gold);color:#1d1503}
+.w{border-radius:6px;transition:background .2s}
+.w.g{text-decoration:underline dotted var(--gold);text-decoration-thickness:2px;text-underline-offset:.5em}
+.w.wsel{background:color-mix(in srgb,var(--gold) 38%,transparent)}
+.ayah.sel,.pa.sel{background:color-mix(in srgb,var(--teal2) 9%,transparent);border-radius:10px}
+.tf{background:var(--soft);border-radius:14px;padding:12px 14px;margin:4px 0 12px;font:16px/1.9 Plex,sans-serif;direction:rtl;text-align:right;animation:fade .2s ease}
+.tf h4{margin:8px 0 4px;font-size:13px;color:var(--goldink)}
+.tf .wm{background:var(--card);border-right:4px solid var(--gold);border-radius:10px;padding:6px 10px;margin-bottom:6px;font-size:15px}
+.tf .ph{font-family:Mushaf,serif;font-size:19px;color:var(--goldink)}
+.tf .tfh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tfx{width:36px;height:36px;border-radius:50%;background:var(--card);font-size:15px;flex:none}
+.tf details summary{min-height:36px;font-size:14px;color:var(--ink)}
+.tfsheet{position:fixed;left:8px;right:8px;bottom:calc(70px + var(--sb));z-index:25;max-height:50vh;overflow:auto;margin:0 auto;max-width:620px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.sintro{margin-bottom:10px;font:15px/1.8 Plex,sans-serif;background:var(--soft);border-radius:12px;padding:4px 12px;direction:rtl;text-align:right;white-space:pre-line}
+.phead{display:flex;justify-content:space-between;gap:8px;font:600 13px Plex,sans-serif;color:var(--goldink);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px;direction:rtl}
+.page{font-family:Mushaf,serif;font-size:var(--qfs,26px);line-height:2.25;text-align:justify;direction:rtl}
+.pa{cursor:pointer;border-radius:8px;transition:background .3s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pa.mk{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.pa.hl{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.sban{display:block;text-align:center;margin:10px 0 4px;padding:4px;border:2px solid var(--gold);border-radius:12px;font-size:22px;background:var(--soft)}
+.page .bsm{margin:2px 0 6px}
+.pnum{text-align:center;font:600 14px Plex,sans-serif;color:var(--mute);margin-top:10px}
 .bm{width:22px;height:28px;color:var(--gold);flex:none}
 #toast{position:fixed;left:50%;bottom:calc(84px + var(--sb));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -242,6 +270,11 @@ main{max-width:640px;margin:0 auto;padding:16px}
       <button class="ib" style="background:var(--soft)" id="fsMinus" aria-label="Smaller">A−</button>
       <button class="ib" style="background:var(--soft)" id="fsPlus" aria-label="Larger">A+</button>
     </div>
+    <div class="rtools">
+      <div class="seg2" role="tablist"><button id="mAyah" data-t="modeAyah"></button><button id="mPage" data-t="modePage"></button></div>
+      <button class="tfbtn" id="tfBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6M9 12h5"/></svg><span data-t="tafsirBtn"></span></button>
+    </div>
+    <p class="small mute tip" id="rtip"></p>
     <div class="card" id="rbody"></div>
     <div class="row" style="justify-content:space-between"><button class="btn gh" id="prevS"></button><button class="btn gh" id="nextS"></button></div>
   </div>
@@ -378,6 +411,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 </div>
 
 <div id="toast" role="status"></div>
+<div class="tfsheet tf hide" id="tfSheet"></div>
 <script src="adhan.umd.min.js"></script>
 <script src="content.js"></script>
 <script src="cities.js"></script>
