@@ -630,7 +630,7 @@ async function openPage(p, hl) {
   else window.scrollTo(0, 0);
 }
 function rerenderReader() { if (curP && S.qmode === 'page') openPage(curP); else if (curS) openSurah(curS); }
-function closeTf() { const x = $('#rbody .tf'); if (x) x.remove(); $('#tfSheet').classList.add('hide'); document.querySelectorAll('#rbody .sel,#rbody .wsel').forEach(e => e.classList.remove('sel', 'wsel')); }
+function closeTf() { const x = $('#rbody .tf'); if (x) x.remove(); $('#tfSheet').classList.add('hide'); document.body.classList.remove('tfopen'); document.querySelectorAll('#rbody .sel,#rbody .wsel').forEach(e => e.classList.remove('sel', 'wsel')); }
 function tafsirHtml(s, a, wi) {
   const d = TF[s]; if (!d) return `<p class="mute">${esc(t('loadErr'))}</p>`;
   const g = d.g[a - 1] || [];
@@ -650,8 +650,9 @@ function showTafsir(el, s, a, wi) {
   const html = tafsirHtml(s, a, wi);
   if (S.qmode === 'page') {
     const sh = $('#tfSheet'); sh.innerHTML = html; sh.classList.remove('hide'); sh.scrollTop = 0;
-    const r = el.getBoundingClientRect(), limit = sh.getBoundingClientRect().top - 20;
-    if (r.top > limit - 60 || r.top < 80) window.scrollTo({top: Math.max(0, window.scrollY + r.top - 140), behavior: 'smooth'});
+    document.body.classList.add('tfopen');
+    const top = Math.max(0, window.scrollY + el.getBoundingClientRect().top - ($('.rhead').getBoundingClientRect().bottom + 12));
+    requestAnimationFrame(() => window.scrollTo({top, behavior: 'smooth'}));
   } else {
     const box = document.createElement('div'); box.className = 'tf'; box.innerHTML = html; el.after(box);
     const r = box.getBoundingClientRect(); if (r.bottom > window.innerHeight - 80) window.scrollBy({top: Math.min(r.bottom - window.innerHeight + 100, r.top - 120), behavior: 'smooth'});
